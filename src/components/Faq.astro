@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro';
+import { common } from '../lib/copy';
+import type { Lang } from '../lib/site';
+
+interface Props { lang: Lang; items: string[][] }
+const { lang, items } = Astro.props;
+const t = common[lang];
+---
+<section aria-labelledby="faq-title" class="border-t border-line">
+  <div class="wrap grid gap-8 py-14 sm:py-20 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
+    <div>
+      <p class="kicker text-violet-deep">{t.faqLabel}</p>
+      <h2 id="faq-title" class="display-title mt-3 text-4xl sm:text-5xl">{t.faqTitle}</h2>
+    </div>
+    <div class="divide-y divide-line border-y border-line">
+      {items.map(([question, answer]) => (
+        <details class="group">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-4 font-extrabold hover:text-violet-deep [&::-webkit-details-marker]:hidden">
+            {question}
+            <span class="grid size-8 shrink-0 place-items-center rounded-full bg-lavender text-violet-deep transition-transform group-open:rotate-45 motion-reduce:transition-none"><Icon name="plus" class="size-4" /></span>
+          </summary>
+          <p class="max-w-[57ch] pb-5 text-sm leading-7 text-muted sm:text-base">{answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

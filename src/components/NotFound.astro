@@ -1,0 +1,31 @@
+---
+import '@fontsource-variable/manrope';
+import '../styles/global.css';
+import { employerLanguages, workerLanguages } from '../lib/site';
+
+interface Props { audience: 'employers' | 'workers' }
+const { audience } = Astro.props;
+const isEmployer = audience === 'employers';
+const brand = isEmployer ? 'Gastronom Connect' : 'Gastronom Jobs';
+const locales = isEmployer ? employerLanguages : workerLanguages;
+---
+<!doctype html>
+<html lang="sl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Strani ni mogoče najti | {brand}</title>
+  </head>
+  <body>
+    <main class="wrap py-16 sm:py-24">
+      <p class="kicker text-violet-deep">{brand} · 404</p>
+      <h1 class="display-title mt-3 text-4xl sm:text-5xl">Strani ni mogoče najti.</h1>
+      <nav aria-label={brand} class="mt-7 flex flex-wrap gap-3">
+        {locales.map(({ lang, label, path }) => (
+          <a href={path} hreflang={lang} lang={lang} class:list={['button', lang === 'sl' ? 'button-solid' : 'border border-line bg-white text-violet-deep hover:border-violet-primary']}>{label}</a>
+        ))}
+      </nav>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  label: string;
+  heading: string;
+  accent: string;
+  description: string;
+  image: ImageMetadata;
+  alt: string;
+  actionHref: string;
+  actionText: string;
+  actionIcon?: 'arrow' | 'message' | 'mail';
+}
+const { label, heading, accent, description, image, alt, actionHref, actionText, actionIcon = 'arrow' } = Astro.props;
+---
+<section class="relative isolate overflow-hidden bg-plum text-white">
+  <div class="wrap grid lg:min-h-[30rem] lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch">
+    <div class="relative z-10 max-w-2xl py-11 sm:py-16 lg:pr-8">
+      <p class="kicker mb-5 flex items-center gap-3 text-lilac"><span aria-hidden="true" class="h-px w-6 bg-lilac"></span>{label}</p>
+      <h1 class="display-title text-[clamp(2.45rem,4.35vw,4.05rem)]">{heading}<br /><em class="display-accent text-lilac">{accent}</em></h1>
+      <p class="mt-6 max-w-[34rem] text-[0.975rem] leading-7 text-white/80 sm:text-lg sm:leading-8">{description}</p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a class="button button-solid" href={actionHref}><Icon name={actionIcon} class="size-4.5" />{actionText}</a>
+        <slot />
+      </div>
+    </div>
+    <div class="relative -mx-5 h-56 min-w-0 overflow-hidden sm:-mx-8 sm:h-72 lg:mx-0 lg:h-auto lg:min-h-full lg:overflow-visible">
+      <div class="absolute inset-0 lg:-right-[max(3rem,calc((100vw-74rem)/2))]">
+        <Picture src={image} alt={alt} formats={['avif','webp']} fallbackFormat="webp" widths={[480, 800, 1120, 1280]} sizes="(min-width: 1024px) 50vw, 100vw" priority class="absolute inset-0 size-full object-cover" />
+        <div aria-hidden="true" class="absolute inset-0 bg-linear-to-b from-plum to-transparent to-40% lg:bg-linear-to-r lg:to-25%"></div>
+      </div>
+    </div>
+  </div>
+</section>

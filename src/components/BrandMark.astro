@@ -1,0 +1,11 @@
+---
+import connectLogo from '../assets/connect-logo.webp?url';
+import jobsLogo from '../assets/jobs-logo.webp?url';
+
+interface Props { href: string; audience: 'employers' | 'workers'; footer?: boolean }
+const { href, audience, footer = false } = Astro.props;
+const isEmployer = audience === 'employers';
+---
+<a href={href} class:list={['block shrink-0 rounded-sm', footer ? 'mb-3 w-[12.5rem]' : 'w-32 min-[360px]:w-[9.5rem] sm:w-[12.5rem]']}>
+  <img src={isEmployer ? connectLogo : jobsLogo} alt={isEmployer ? 'Gastronom Connect' : 'Gastronom Jobs'} width="896" height="214" class="h-auto w-full" loading={footer ? 'lazy' : undefined} decoding={footer ? 'async' : undefined} />
+</a>

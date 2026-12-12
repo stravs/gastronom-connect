@@ -1,0 +1,25 @@
+---
+import { common } from '../lib/copy';
+import type { Lang } from '../lib/site';
+
+interface Props { lang: Lang; title: string; steps: string[][] }
+const { lang, title, steps } = Astro.props;
+---
+<section id="postopek" aria-labelledby="process-title" class="wrap py-14 sm:py-20">
+  <div class="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
+    <div>
+      <p class="kicker text-violet-deep">{common[lang].processLabel}</p>
+      <h2 id="process-title" class="display-title mt-3 max-w-sm text-4xl sm:text-5xl">{title}</h2>
+      <div aria-hidden="true" class="mt-6 hidden h-0.5 w-12 bg-violet-primary lg:block"></div>
+    </div>
+    <ol class="grid gap-4 sm:grid-cols-2">
+      {steps.map(([heading, description], i) => (
+        <li class="rounded-2xl border border-line bg-white p-5 sm:p-6">
+          <span aria-hidden="true" class="mb-4 inline-flex size-9 items-center justify-center rounded-lg bg-lavender text-xs font-extrabold text-violet-deep">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="text-base leading-snug font-extrabold sm:text-lg">{heading}</h3>
+          <p class="mt-2 text-sm leading-6 text-muted">{description}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

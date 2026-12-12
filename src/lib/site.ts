@@ -1,0 +1,44 @@
+export type EmployerLang = 'sl' | 'en';
+export type WorkerLang = 'sl' | 'sr-Latn' | 'bs';
+export type Lang = EmployerLang | WorkerLang;
+
+export const employerPaths = { sl: '/', en: '/en/' } as const;
+export const workerPaths = { sl: '/', 'sr-Latn': '/sr/', bs: '/bs/' } as const;
+
+export const employerLanguages = [
+  { lang: 'sl', short: 'SL', label: 'Slovenščina', path: employerPaths.sl },
+  { lang: 'en', short: 'EN', label: 'English', path: employerPaths.en },
+] as const;
+
+export const workerLanguages = [
+  { lang: 'sl', short: 'SL', label: 'Slovenščina', path: workerPaths.sl },
+  { lang: 'bs', short: 'BS', label: 'Bosanski', path: workerPaths.bs },
+  { lang: 'sr-Latn', short: 'SR', label: 'Srpski', path: workerPaths['sr-Latn'] },
+] as const;
+
+export const phone = '+386 69 949 640';
+export const tel = 'tel:+38669949640';
+export const email = 'gabricvedran1@gmail.com';
+export const company = 'Gastronom connect, Vedran Gabrić s.p.';
+
+export function mail(subject: string, body?: string) {
+  return `mailto:${email}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ''}`;
+}
+
+function httpsUrl(value: unknown): URL | undefined {
+  if (typeof value !== 'string' || !value.trim()) return;
+  try {
+    const url = new URL(value);
+    if (url.protocol === 'https:' && !url.username && !url.password) return url;
+  } catch {
+    // Invalid settings leave the contact fallbacks in place.
+  }
+}
+
+const officialViberInvite = 'https://invite.viber.com/?g2=AQAwibnJt%2FhhGFRhKUeagdfAZgiMBZ02vYxTX7ZWAdjIHgcaHViN4LVqk3dq1u7w&lang=en';
+const viber = httpsUrl(import.meta.env.PUBLIC_VIBER_URL || officialViberInvite);
+export const viberUrl = viber && ['invite.viber.com', 'vb.me', 'viber.com', 'www.viber.com'].includes(viber.hostname)
+  ? viber.href
+  : undefined;
+export const privacyUrl = httpsUrl(import.meta.env.PUBLIC_PRIVACY_URL)?.href;
+export const showEmployerForm = import.meta.env.DEV || Boolean(privacyUrl);

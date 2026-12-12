@@ -1,0 +1,88 @@
+---
+import { email, mail, privacyUrl, type EmployerLang } from '../lib/site';
+import { common, employers } from '../lib/copy';
+import { formCopy } from '../lib/form-copy';
+import Icon from './Icon.astro';
+
+interface Props { lang: EmployerLang }
+const { lang } = Astro.props;
+const t = formCopy[lang];
+const mailLink = mail(employers[lang].subject);
+---
+<div class="min-w-0 rounded-[1.5rem] border border-line bg-white p-5 text-ink shadow-xl shadow-plum/20 sm:rounded-[2rem] sm:p-8 lg:p-9">
+  <h3 id="employer-form-title" class="display-title text-2xl sm:text-3xl">{t.title}</h3>
+  <a id="employer-form-fallback" class="button button-solid mt-4 rounded-full" href={mailLink}><Icon name="mail" class="size-4" />{t.emailAction}</a>
+  <form id="employer-form" method="post" action="/api/inquiry" aria-labelledby="employer-form-title" data-required={t.required} hidden>
+    <div class="mt-5 grid gap-4 sm:mt-6 sm:gap-5">
+      <label class="block text-sm font-extrabold">
+        {t.contact}
+        <input name="contact" class="field" type="text" maxlength="110" required />
+      </label>
+      <label class="block text-sm font-extrabold">
+        {t.email}
+        <input name="email" class="field" type="email" autocomplete="email" maxlength="254" required />
+      </label>
+      <div>
+        <label for="employer-message" class="block text-sm font-extrabold">{t.message}</label>
+        {t.messageHint && <p id="employer-message-hint" class="mt-1 text-sm leading-6 text-muted">{t.messageHint}</p>}
+        <textarea id="employer-message" name="message" rows="4" class="field min-h-26 resize-y" aria-describedby={t.messageHint ? 'employer-message-hint' : undefined} maxlength="600" required></textarea>
+      </div>
+    </div>
+    <button type="submit" data-sending={t.sending} class="button button-solid mt-5 min-h-13 w-full cursor-pointer rounded-full disabled:cursor-wait disabled:opacity-70 sm:mt-6 sm:w-auto"><span>{t.send}</span><Icon name="arrow" class="size-4 shrink-0" /></button>
+    <p role="alert" class="mt-4 text-sm text-red-800" hidden>{t.error} <a class="font-bold wrap-anywhere underline" href={mailLink}>{email}</a>.</p>
+  </form>
+  <p id="inquiry-sent" tabindex="-1" class="mt-5 font-bold text-violet-deep" hidden>{t.sent}</p>
+  <div class="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-t border-line pt-4 text-xs leading-5 text-muted">
+    <p>{t.dataNote}</p>
+    {privacyUrl && <a class="rounded font-bold text-violet-deep underline hover:no-underline" href={privacyUrl}>{common[lang].privacy}</a>}
+  </div>
+</div>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#employer-form');
+  const fallback = document.querySelector<HTMLElement>('#employer-form-fallback');
+  const sent = document.querySelector<HTMLElement>('#inquiry-sent');
+  const error = form?.querySelector<HTMLElement>('[role="alert"]');
+  const button = form?.querySelector('button');
+  const label = button?.querySelector('span');
+
+  if (form && fallback && sent && error && button && label) {
+    const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')];
+    fields.forEach((field) => field.addEventListener('input', () => field.setCustomValidity('')));
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (button.disabled) return;
+      const blank = fields.find((field) => !field.value.trim());
+      if (blank) {
+        blank.setCustomValidity(form.dataset.required ?? '');
+        blank.reportValidity();
+        return;
+      }
+
+      const originalLabel = label.textContent;
+      error.hidden = true;
+      button.disabled = true;
+      label.textContent = button.dataset.sending ?? '';
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+          signal: AbortSignal.timeout(20000),
+        });
+        if (!response.ok || (await response.json()).sent !== true) throw new Error();
+        form.reset();
+        form.hidden = true;
+        sent.hidden = false;
+        sent.focus();
+      } catch {
+        error.hidden = false;
+      } finally {
+        button.disabled = false;
+        label.textContent = originalLabel;
+      }
+    });
+    fallback.hidden = true;
+    form.hidden = false;
+  }
+</script>

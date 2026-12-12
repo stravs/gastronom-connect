@@ -1,0 +1,105 @@
+---
+import { Picture } from 'astro:assets';
+import Site from '../layouts/Site.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import EmployerForm from '../components/EmployerForm.astro';
+import diningRoom from '../assets/dining-room.jpg';
+import { common, employers } from '../lib/copy';
+import { email, mail, phone, showEmployerForm, tel, type EmployerLang } from '../lib/site';
+
+interface Props { lang: EmployerLang }
+const { lang } = Astro.props;
+const t = employers[lang];
+const c = common[lang];
+const statIcons = ['clock', 'globe', 'check'] as const;
+---
+<Site lang={lang} audience="employers" title={t.title} description={t.description}>
+  <section class="border-b border-[#e7dceb] bg-[#f3edf6]">
+    <div class="wrap pt-5 pb-6 sm:pt-8 sm:pb-8 lg:pt-10 lg:pb-9">
+      <div class="isolate grid items-center lg:grid-cols-[34%_16%_50%]">
+        <figure class="relative aspect-[5/3] overflow-hidden rounded-[1.5rem] bg-plum sm:aspect-[2/1] lg:col-start-2 lg:col-span-2 lg:row-start-1 lg:aspect-[3/2] lg:rounded-[2rem]">
+          <Picture src={diningRoom} alt={t.imageAlt} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 800, 1120, 1440, 1760]} sizes="(min-width: 1280px) 782px, (min-width: 1024px) calc(66vw - 64px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)" priority class="absolute inset-0 size-full object-cover object-[50%_59%] lg:object-center" />
+          <figcaption class="absolute top-3 right-3 rounded-full bg-plum/90 px-3 py-1.5 text-xs font-bold text-white sm:top-5 sm:right-5 sm:px-4 sm:py-2 lg:top-auto lg:bottom-5">{t.mediaLabel}</figcaption>
+        </figure>
+
+        <div class="relative z-10 mx-2 -mt-7 min-w-0 rounded-[1.5rem] border border-[#e7dde9] bg-[#fffdfb] px-4 pt-6 pb-5 shadow-lg shadow-plum/8 min-[360px]:px-5 sm:mx-8 sm:-mt-10 sm:p-8 lg:col-start-1 lg:col-span-2 lg:row-start-1 lg:mx-0 lg:mt-0 lg:max-w-[36rem] lg:rounded-[2rem] lg:p-8 xl:p-10">
+          <p class="kicker mb-4 flex items-center gap-2.5 text-violet-deep sm:mb-5"><span aria-hidden="true" class="h-px w-5 shrink-0 bg-violet-primary"></span>{t.label}</p>
+          <h1 class="display-title text-[clamp(1.85rem,8.5vw,4.2rem)] sm:text-[clamp(3rem,7.3vw,4.25rem)] lg:text-[clamp(3rem,4.8vw,3.95rem)]">{t.heading}<br /><em class="display-accent text-violet-deep">{t.accent}</em></h1>
+          <p class="mt-4 max-w-[46ch] text-base leading-7 text-muted sm:mt-5">{t.description}</p>
+          <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 sm:mt-7">
+            <a class="button button-solid min-h-13 rounded-full" href="#povprasevanje">{t.action}<Icon name="arrow" class="size-4 shrink-0" /></a>
+            <a class="inline-flex min-h-11 items-center gap-2 rounded text-sm font-extrabold text-violet-deep hover:underline" href={tel}><Icon name="phone" class="size-4 shrink-0" />{c.call}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap pb-7 sm:pb-9 lg:pb-10">
+      <ul class="divide-y divide-[#e7dceb] rounded-2xl border border-[#e7dceb] bg-white/60 px-4 sm:grid sm:grid-cols-3 sm:divide-y-0 sm:divide-x sm:px-0">
+        {t.stats.map(([value, detail], i) => (
+          <li class="flex items-center gap-3 py-3.5 sm:items-start sm:px-4 lg:items-center lg:gap-4 lg:px-6 lg:py-4">
+            <span class="grid size-9 shrink-0 place-items-center rounded-full bg-lavender text-violet-deep lg:size-10"><Icon name={statIcons[i]} class="size-[1.125rem]" /></span>
+            <div>
+              <p class="text-sm leading-snug font-extrabold">{value}</p>
+              <p class="mt-1 text-xs leading-snug text-muted">{detail}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="postopek" aria-labelledby="process-title" class="wrap py-14 sm:py-18 lg:py-20">
+    <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-13 xl:gap-18">
+      <div>
+        <p class="kicker text-violet-deep">{c.processLabel}</p>
+        <h2 id="process-title" class="display-title mt-3 max-w-sm text-4xl text-pretty sm:text-5xl">{t.processTitle}</h2>
+        <p class="mt-4 max-w-[34ch] text-base leading-7 text-muted">{t.processText}</p>
+      </div>
+      <ol class="grid list-none gap-5 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-7" role="list">
+        {t.steps.map(([heading, description], i) => (
+          <li class="flex items-start gap-3.5 border-t border-[#d9c9e5] pt-4 sm:gap-4">
+            <span aria-hidden="true" class="grid size-9 shrink-0 place-items-center rounded-full bg-lavender text-xs font-extrabold text-violet-deep">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3 class="pt-1 text-lg leading-snug font-extrabold text-pretty">{heading}</h3>
+              <p class="mt-2 text-sm leading-6 text-muted">{description}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="terms-title" class="wrap pb-14 sm:pb-18 lg:pb-20">
+    <div class="grid items-center gap-4 rounded-[1.5rem] border border-[#e4d7f0] bg-[#f0e7f8] p-6 sm:grid-cols-[1fr_1fr] sm:gap-7 sm:rounded-[2rem] sm:p-9 lg:grid-cols-[0.8fr_1.2fr] lg:gap-13 xl:px-12">
+      <div>
+        <p class="kicker text-violet-deep">{t.termsLabel}</p>
+        <h2 id="terms-title" class="mt-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 text-base font-extrabold sm:text-lg"><span class="display-title text-5xl text-violet-deep sm:text-6xl">{lang === 'en' ? '€900' : '900 €'}</span> {t.termsTitle}</h2>
+      </div>
+      <p class="max-w-[46ch] text-base leading-7 text-muted sm:border-l sm:border-[#d9c9e5] sm:pl-7 lg:pl-9 lg:text-lg lg:leading-8">{t.termsText}</p>
+    </div>
+  </section>
+
+  <Faq lang={lang} items={t.faq} />
+
+  <section id="povprasevanje" aria-labelledby="inquiry-title" class="bg-[#2c1941] text-white">
+    <div class:list={['wrap grid items-center gap-8 py-12 sm:gap-10 sm:py-16 lg:py-20', showEmployerForm && 'lg:grid-cols-[0.8fr_1.2fr] lg:gap-13 xl:gap-18']}>
+      <div class:list={['grid items-center gap-6', !showEmployerForm && 'md:grid-cols-2 md:gap-12']}>
+        <div>
+          <p class="kicker text-lilac">{t.actionNav}</p>
+          <h2 id="inquiry-title" class="display-title mt-3 max-w-[16ch] text-4xl text-pretty sm:text-5xl lg:text-[3.55rem]">{t.inquiryTitle}</h2>
+          <p class="mt-4 max-w-[40ch] text-base leading-7 text-white/85">{t.inquiryText}</p>
+        </div>
+        <div class="w-full max-w-[24rem] rounded-2xl border border-white/20 bg-white/5 px-5 pt-4 pb-2 sm:px-6">
+          <p class="text-base font-extrabold">Vedran Gabrić</p>
+          <div class="mt-1 flex flex-wrap gap-x-5">
+            <a href={tel} class="inline-flex min-h-11 items-center gap-2 rounded text-sm font-bold text-lilac hover:underline focus-visible:outline-white"><Icon name="phone" class="size-4 shrink-0" />{phone}</a>
+            <a href={mail(t.subject)} class="inline-flex min-h-11 items-center gap-2 rounded text-sm font-bold wrap-anywhere text-lilac hover:underline focus-visible:outline-white"><Icon name="mail" class="size-4 shrink-0" />{email}</a>
+          </div>
+        </div>
+      </div>
+      {showEmployerForm && <EmployerForm lang={lang} />}
+    </div>
+  </section>
+</Site>

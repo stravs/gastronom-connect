@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope Variable", system-ui, sans-serif;
+  --font-display: "Playfair Display Variable", Georgia, serif;
+  --color-paper: #faf8f5;
+  --color-ink: #1d1426;
+  --color-muted: #5e5367;
+  --color-plum: #190f26;
+  --color-violet-primary: #7030d3;
+  --color-violet-deep: #5522aa;
+  --color-lavender: #ece2fb;
+  --color-lilac: #d3afff;
+  --color-line: #e6deea;
+}
+
+@layer base {
+  html { scroll-padding-top: 1.5rem; }
+  body { @apply m-0 bg-paper font-sans text-ink antialiased; }
+  :focus-visible { @apply outline-2 outline-offset-4 outline-violet-primary; }
+  ::selection { @apply bg-lavender text-plum; }
+}
+
+@utility wrap {
+  @apply mx-auto w-full max-w-[80rem] px-5 sm:px-8 lg:px-12;
+}
+
+@utility kicker {
+  @apply text-[0.69rem] font-extrabold tracking-[0.19em] uppercase;
+}
+
+@utility display-title {
+  @apply font-extrabold leading-[1.04] tracking-[-0.06em];
+}
+
+@utility display-accent {
+  @apply font-display font-semibold italic tracking-[-0.055em];
+}
+
+@utility button {
+  @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg px-5 py-3 text-center text-sm font-extrabold transition-colors motion-reduce:transition-none;
+}
+
+@utility button-solid {
+  @apply bg-violet-primary text-white hover:bg-violet-deep;
+}
+
+@utility button-ghost {
+  @apply border border-white/35 text-white hover:border-lilac hover:bg-white/10;
+}
+
+@utility field {
+  @apply mt-2 block w-full min-w-0 rounded-xl border border-[#9d8fa7] bg-[#fdfbfe] px-3.5 py-3 text-base font-medium text-ink focus:border-violet-primary;
+}
