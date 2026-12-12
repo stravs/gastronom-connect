@@ -20,7 +20,6 @@ const statIcons = ['clock', 'globe', 'check'] as const;
       <div class="isolate grid items-center lg:grid-cols-[34%_16%_50%]">
         <figure class="relative aspect-[5/3] overflow-hidden rounded-[1.5rem] bg-plum sm:aspect-[2/1] lg:col-start-2 lg:col-span-2 lg:row-start-1 lg:aspect-[3/2] lg:rounded-[2rem]">
           <Picture src={diningRoom} alt={t.imageAlt} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 800, 1120, 1440, 1760]} sizes="(min-width: 1280px) 782px, (min-width: 1024px) calc(66vw - 64px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)" priority class="absolute inset-0 size-full object-cover object-[50%_59%] lg:object-center" />
-          <figcaption class="absolute top-3 right-3 rounded-full bg-plum/90 px-3 py-1.5 text-xs font-bold text-white sm:top-5 sm:right-5 sm:px-4 sm:py-2 lg:top-auto lg:bottom-5">{t.mediaLabel}</figcaption>
         </figure>
 
         <div class="relative z-10 mx-2 -mt-7 min-w-0 rounded-[1.5rem] border border-[#e7dde9] bg-[#fffdfb] px-4 pt-6 pb-5 shadow-lg shadow-plum/8 min-[360px]:px-5 sm:mx-8 sm:-mt-10 sm:p-8 lg:col-start-1 lg:col-span-2 lg:row-start-1 lg:mx-0 lg:mt-0 lg:max-w-[36rem] lg:rounded-[2rem] lg:p-8 xl:p-10">

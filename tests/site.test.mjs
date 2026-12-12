@@ -55,7 +55,7 @@ for (const [target, site] of Object.entries(sites)) {
       const html = page(target, route);
       const header = html.match(/<header\b[^>]*>(.*?)<\/header>/s)?.[1];
       assert.ok(header);
-      assert.match(header, new RegExp(`<img src="[^"]+/${target}-logo\\.[^"]+\\.webp" alt="${site.brand}"`));
+      assert.match(header, new RegExp(`<img src="[^"]+/${target}-logo\\.[^"]+\\.svg" alt="${site.brand}"`));
       assert.ok(header.includes(target === 'connect' ? 'href="#povprasevanje"' : 'href="#viber"'));
       const alternates = [...html.matchAll(/rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)]
         .map(([, language, url]) => [language, url]);

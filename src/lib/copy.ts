@@ -43,7 +43,6 @@ const employersSl = {
   processNav: 'Kako poteka',
   actionNav: 'Povpraševanje',
   imageAlt: 'Natakarica hodi med polnimi mizami v restavraciji',
-  mediaLabel: 'Gostinstvo in hotelirstvo',
   stats: [
     ['20+ let v gostinstvu', 'Izkušnje Vedrana Gabrića'],
     ['Kandidati iz treh držav', 'Slovenija, Srbija ter Bosna in Hercegovina'],
@@ -83,7 +82,6 @@ export const employers = {
     processNav: 'How it works',
     actionNav: 'Inquiries',
     imageAlt: 'A server walks between occupied tables in a busy restaurant',
-    mediaLabel: 'Restaurants and hotels',
     stats: [
       ['20+ years in hospitality', 'Vedran Gabrić’s experience'],
       ['Candidates from three countries', 'Slovenia, Serbia, Bosnia and Herzegovina'],
@@ -129,12 +127,12 @@ export const candidates = {
     message: 'Pozdravljeni, prosim za uradno povezavo do skupine Gastronom Connect na Viberju. Hvala!',
     imageAlt: 'Kuhar skrbno razporeja hrano na krožniku',
     steps: [
-      'V skupini vidite oglas, ki vam je všeč.',
-      'Na oglas se prijavite.',
-      'Povežemo vas z lastnikom.',
+      ['V skupini vidite oglas, ki vam je všeč.', 'Preverite, ali vam ustrezajo kraj dela, urnik in plačilo.'],
+      ['Na oglas se prijavite.', 'Pišite nam, kateri oglas vas zanima in kakšne izkušnje imate.'],
+      ['Povežemo vas z lastnikom.', 'Z lastnikom se pogovorite o delu in dogovorite za naslednji korak.'],
     ],
     warningTitle: 'Niste prepričani, ali je oglas naš?',
-    warningText: 'Če se oglas neupravičeno sklicuje na Gastronom Jobs ali Gastronom Connect oziroma od vas zahteva plačilo za posredovanje, preverite ponudbo pri Vedranu. Dokumentov ne pošiljajte neznanim osebam.',
+    warningText: 'Če se oglas neupravičeno sklicuje na Gastronom Jobs ali Gastronom Connect oziroma od vas zahteva plačilo za posredovanje, preverite ponudbo pri Vedranu. Nikoli ne zahtevamo dokumentov.',
     faq: [
       ['Ali moram za storitev plačati?', 'Ne. Iskanje zaposlitve je za kandidate brezplačno.'],
       ['Je nastanitev zagotovljena?', 'Odvisno od ponudbe. Pri vsaki ponudbi posebej povemo, ali je nastanitev na voljo in kaj je še v dogovoru.'],
@@ -159,9 +157,9 @@ export const candidates = {
     message: 'Zdravo, molim vas za zvanični link do Viber grupe Gastronom Connect. Hvala!',
     imageAlt: 'Kuvar servira jelo na tanjiru',
     steps: [
-      'U Viber grupi pronađite oglas koji vam odgovara.',
-      'Javite nam se i recite koji vas posao zanima.',
-      'Povezaćemo vas sa vlasnikom.',
+      ['U Viber grupi pronađite oglas koji vam odgovara.', 'Proverite da li vam odgovaraju mesto rada, radno vreme i plata.'],
+      ['Javite nam se i recite koji vas posao zanima.', 'U poruci ukratko opišite svoje radno iskustvo.'],
+      ['Povezaćemo vas sa vlasnikom.', 'Sa vlasnikom razgovarate o poslu i dogovarate sledeći korak.'],
     ],
     warningTitle: 'Niste sigurni da je oglas naš?',
     warningText: 'Ako se neko neovlašćeno poziva na Gastronom Jobs ili Gastronom Connect ili traži novac za posredovanje, proverite oglas kod Vedrana. Ne šaljite dokumenta nepoznatim osobama.',
@@ -189,9 +187,9 @@ export const candidates = {
     message: 'Pozdrav, molim vas za službeni link za Viber grupu Gastronom Connect. Hvala!',
     imageAlt: 'Kuhar servira jelo na tanjiru',
     steps: [
-      'U Viber grupi pronađite oglas koji vam odgovara.',
-      'Javite nam se i recite koji vas posao zanima.',
-      'Povezat ćemo vas s vlasnikom.',
+      ['U Viber grupi pronađite oglas koji vam odgovara.', 'Provjerite odgovaraju li vam mjesto rada, radno vrijeme i plata.'],
+      ['Javite nam se i recite koji vas posao zanima.', 'U poruci ukratko opišite svoje radno iskustvo.'],
+      ['Povezat ćemo vas s vlasnikom.', 'S vlasnikom razgovarate o poslu i dogovarate sljedeći korak.'],
     ],
     warningTitle: 'Niste sigurni je li oglas naš?',
     warningText: 'Ako se oglas neovlašteno poziva na Gastronom Jobs ili Gastronom Connect ili traži novac za posredovanje, provjerite ga kod Vedrana. Ne šaljite dokumente nepoznatim osobama.',
