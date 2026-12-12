@@ -26,9 +26,9 @@ const statIcons = ['clock', 'globe', 'check'] as const;
           <p class="kicker mb-4 flex items-center gap-2.5 text-violet-deep sm:mb-5"><span aria-hidden="true" class="h-px w-5 shrink-0 bg-violet-primary"></span>{t.label}</p>
           <h1 class="display-title text-[clamp(1.85rem,8.5vw,4.2rem)] sm:text-[clamp(3rem,7.3vw,4.25rem)] lg:text-[clamp(3rem,4.8vw,3.95rem)]">{t.heading}<br /><em class="display-accent text-violet-deep">{t.accent}</em></h1>
           <p class="mt-4 max-w-[46ch] text-base leading-7 text-muted sm:mt-5">{t.description}</p>
-          <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 sm:mt-7">
+          <div class="mt-5 flex flex-wrap items-center gap-3 sm:mt-7">
             <a class="button button-solid min-h-13 rounded-full" href="#povprasevanje">{t.action}</a>
-            <a class="inline-flex min-h-11 items-center gap-2 rounded text-sm font-extrabold text-violet-deep hover:underline" href={tel}><Icon name="phone" class="size-4 shrink-0" />{c.call}</a>
+            <a class="button min-h-13 rounded-full border border-violet-primary text-violet-deep hover:bg-lavender" href={tel}><Icon name="phone" class="size-4 shrink-0" />{c.call}</a>
           </div>
         </div>
       </div>
