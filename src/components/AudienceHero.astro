@@ -12,9 +12,9 @@ interface Props {
   alt: string;
   actionHref: string;
   actionText: string;
-  actionIcon?: 'arrow' | 'message' | 'mail';
+  actionIcon?: 'message' | 'mail';
 }
-const { label, heading, accent, description, image, alt, actionHref, actionText, actionIcon = 'arrow' } = Astro.props;
+const { label, heading, accent, description, image, alt, actionHref, actionText, actionIcon } = Astro.props;
 ---
 <section class="relative isolate overflow-hidden bg-plum text-white">
   <div class="wrap grid lg:min-h-[30rem] lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch">
@@ -23,7 +23,7 @@ const { label, heading, accent, description, image, alt, actionHref, actionText,
       <h1 class="display-title text-[clamp(2.45rem,4.35vw,4.05rem)]">{heading}<br /><em class="display-accent text-lilac">{accent}</em></h1>
       <p class="mt-6 max-w-[34rem] text-[0.975rem] leading-7 text-white/80 sm:text-lg sm:leading-8">{description}</p>
       <div class="mt-7 flex flex-wrap gap-3">
-        <a class="button button-solid" href={actionHref}><Icon name={actionIcon} class="size-4.5" />{actionText}</a>
+        <a class="button button-solid" href={actionHref}>{actionIcon && <Icon name={actionIcon} class="size-4.5" />}{actionText}</a>
         <slot />
       </div>
     </div>

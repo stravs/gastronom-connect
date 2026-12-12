@@ -28,7 +28,7 @@ const mailLink = mail(employers[lang].subject);
         <textarea id="employer-message" name="message" rows="4" class="field min-h-26 resize-y" aria-describedby={t.messageHint ? 'employer-message-hint' : undefined} maxlength="600" required></textarea>
       </div>
     </div>
-    <button type="submit" data-sending={t.sending} class="button button-solid mt-5 min-h-13 w-full cursor-pointer rounded-full disabled:cursor-wait disabled:opacity-70 sm:mt-6 sm:w-auto"><span>{t.send}</span><Icon name="arrow" class="size-4 shrink-0" /></button>
+    <button type="submit" data-sending={t.sending} class="button button-solid mt-5 min-h-13 w-full cursor-pointer rounded-full disabled:cursor-wait disabled:opacity-70 sm:mt-6 sm:w-auto"><span>{t.send}</span></button>
     <p role="alert" class="mt-4 text-sm text-red-800" hidden>{t.error} <a class="font-bold wrap-anywhere underline" href={mailLink}>{email}</a>.</p>
   </form>
   <p id="inquiry-sent" tabindex="-1" class="mt-5 font-bold text-violet-deep" hidden>{t.sent}</p>

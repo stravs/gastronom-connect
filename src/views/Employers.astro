@@ -28,7 +28,7 @@ const statIcons = ['clock', 'globe', 'check'] as const;
           <h1 class="display-title text-[clamp(1.85rem,8.5vw,4.2rem)] sm:text-[clamp(3rem,7.3vw,4.25rem)] lg:text-[clamp(3rem,4.8vw,3.95rem)]">{t.heading}<br /><em class="display-accent text-violet-deep">{t.accent}</em></h1>
           <p class="mt-4 max-w-[46ch] text-base leading-7 text-muted sm:mt-5">{t.description}</p>
           <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 sm:mt-7">
-            <a class="button button-solid min-h-13 rounded-full" href="#povprasevanje">{t.action}<Icon name="arrow" class="size-4 shrink-0" /></a>
+            <a class="button button-solid min-h-13 rounded-full" href="#povprasevanje">{t.action}</a>
             <a class="inline-flex min-h-11 items-center gap-2 rounded text-sm font-extrabold text-violet-deep hover:underline" href={tel}><Icon name="phone" class="size-4 shrink-0" />{c.call}</a>
           </div>
         </div>
@@ -51,24 +51,26 @@ const statIcons = ['clock', 'globe', 'check'] as const;
   </section>
 
   <section id="postopek" aria-labelledby="process-title" class="wrap py-14 sm:py-18 lg:py-20">
-    <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-13 xl:gap-18">
-      <div>
-        <p class="kicker text-violet-deep">{c.processLabel}</p>
-        <h2 id="process-title" class="display-title mt-3 max-w-sm text-4xl text-pretty sm:text-5xl">{t.processTitle}</h2>
-        <p class="mt-4 max-w-[34ch] text-base leading-7 text-muted">{t.processText}</p>
-      </div>
-      <ol class="grid list-none gap-5 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-7" role="list">
-        {t.steps.map(([heading, description], i) => (
-          <li class="flex items-start gap-3.5 border-t border-[#d9c9e5] pt-4 sm:gap-4">
-            <span aria-hidden="true" class="grid size-9 shrink-0 place-items-center rounded-full bg-lavender text-xs font-extrabold text-violet-deep">{String(i + 1).padStart(2, '0')}</span>
-            <div>
-              <h3 class="pt-1 text-lg leading-snug font-extrabold text-pretty">{heading}</h3>
-              <p class="mt-2 text-sm leading-6 text-muted">{description}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
+    <p class="kicker flex items-center gap-2.5 text-violet-deep">
+      <span aria-hidden="true" class="h-px w-5 bg-violet-primary"></span>{c.processLabel}
+    </p>
+    <div class="mt-4 grid gap-4 lg:grid-cols-[3fr_2fr] lg:items-center lg:gap-10">
+      <h2 id="process-title" class="display-title text-4xl text-balance sm:text-5xl xl:text-[3.4rem]">{t.processTitle}</h2>
+      <p class="max-w-[48ch] text-base leading-7 text-pretty text-muted lg:justify-self-end">{t.processText}</p>
     </div>
+
+    <ol class="mt-9 grid list-none lg:mt-12 lg:grid-cols-4" role="list">
+      {t.steps.map(([heading, description], i) => (
+        <li class="relative grid grid-cols-[auto_1fr] gap-x-4 pb-8 last:pb-0 sm:gap-x-6 lg:grid-cols-1 lg:grid-rows-subgrid lg:row-span-3 lg:pb-0 lg:not-last:pr-7 xl:not-last:pr-10">
+          {i < t.steps.length - 1 && (
+            <span aria-hidden="true" class="absolute top-13 bottom-2 left-5.5 w-px bg-[#d2bbea] lg:top-6 lg:right-3 lg:left-15 lg:h-px lg:w-auto"></span>
+          )}
+          <span aria-hidden="true" class="row-span-2 grid size-11 place-items-center rounded-full bg-violet-primary text-base font-extrabold text-white tabular-nums lg:row-span-1 lg:mb-5 lg:size-12">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="self-center text-lg leading-snug font-extrabold tracking-tight text-balance lg:max-w-[16ch] lg:self-start lg:text-xl">{heading}</h3>
+          <p class="mt-2 max-w-[60ch] text-[0.9375rem] leading-6 text-pretty text-muted lg:mt-3 lg:leading-7">{description}</p>
+        </li>
+      ))}
+    </ol>
   </section>
 
   <section aria-labelledby="terms-title" class="wrap pb-14 sm:pb-18 lg:pb-20">
