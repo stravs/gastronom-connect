@@ -1,9 +1,9 @@
 export type EmployerLang = 'sl' | 'en';
-export type WorkerLang = 'sl' | 'sr-Latn' | 'bs';
+export type WorkerLang = 'sl' | 'en' | 'sr-Latn' | 'bs';
 export type Lang = EmployerLang | WorkerLang;
 
 export const employerPaths = { sl: '/', en: '/en/' } as const;
-export const workerPaths = { sl: '/', 'sr-Latn': '/sr/', bs: '/bs/' } as const;
+export const workerPaths = { sl: '/', 'sr-Latn': '/sr/', bs: '/bs/', en: '/en/' } as const;
 
 export const employerLanguages = [
   { lang: 'sl', short: 'SL', label: 'Slovenščina', path: employerPaths.sl },
@@ -14,11 +14,12 @@ export const workerLanguages = [
   { lang: 'sl', short: 'SL', label: 'Slovenščina', path: workerPaths.sl },
   { lang: 'bs', short: 'BS', label: 'Bosanski', path: workerPaths.bs },
   { lang: 'sr-Latn', short: 'SR', label: 'Srpski', path: workerPaths['sr-Latn'] },
+  { lang: 'en', short: 'EN', label: 'English', path: workerPaths.en },
 ] as const;
 
 export const phone = '+386 69 949 640';
 export const tel = 'tel:+38669949640';
-export const email = 'gabricvedran1@gmail.com';
+export const email = 'vedran@gastronom-connect.com';
 export const company = 'Gastronom connect, Vedran Gabrić s.p.';
 
 export function mail(subject: string, body?: string) {
@@ -41,4 +42,3 @@ export const viberUrl = viber && ['invite.viber.com', 'vb.me', 'viber.com', 'www
   ? viber.href
   : undefined;
 export const privacyUrl = httpsUrl(import.meta.env.PUBLIC_PRIVACY_URL)?.href;
-export const showEmployerForm = import.meta.env.DEV || Boolean(privacyUrl);

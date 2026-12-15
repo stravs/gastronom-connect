@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const email = 'gabricvedran1@gmail.com';
+const email = 'vedran@gastronom-connect.com';
 
 const locales = [
   { route: '/', lang: 'sl', send: 'Pošlji povpraševanje', sent: 'Hvala za povpraševanje.' },
@@ -84,7 +84,7 @@ test('mobile menu reaches the final section and the FAQ opens', async ({ page })
   await menu.getByRole('link', { name: 'Inquiries' }).click();
   await expect(page).toHaveURL(/#povprasevanje$/);
   await expect(menu).not.toHaveAttribute('open');
-  const faq = page.getByText('How much does recruitment cost and when do you invoice?', { exact: true });
+  const faq = page.getByText('How do we agree on recruitment terms?', { exact: true });
   await faq.click();
-  await expect(page.getByText('The one-off fee is €900', { exact: false })).toBeVisible();
+  await expect(page.getByText('Call Vedran to discuss who you need.', { exact: false })).toBeVisible();
 });

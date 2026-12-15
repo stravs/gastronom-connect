@@ -14,7 +14,7 @@ const c = common[lang];
 const groupLink = viberUrl ?? mail(t.subject, t.message);
 const groupAction = viberUrl ? t.action : t.fallbackAction;
 const groupIcon = viberUrl ? 'message' : 'mail';
-const highlightIcons = ['pin', 'clock', 'check'] as const;
+const highlightIcons = ['pin', 'clock', 'check', 'shield'] as const;
 ---
 <Site lang={lang} audience="workers" title={t.title} description={t.description}>
   <section class="relative isolate overflow-hidden bg-[#fffdfb] text-ink">
@@ -41,9 +41,9 @@ const highlightIcons = ['pin', 'clock', 'check'] as const;
   </section>
 
   <div class="relative max-sm:mx-3 max-sm:-mt-5 sm:border-y sm:border-[#e7dceb] sm:bg-[#f3edf6]">
-    <ul class="wrap grid grid-cols-3 divide-x divide-[#e7dceb] py-5 max-sm:rounded-2xl max-sm:border max-sm:border-line max-sm:bg-white max-sm:px-0 max-sm:shadow-lg max-sm:shadow-plum/5 sm:py-8">
+    <ul class="wrap grid grid-cols-2 gap-y-5 py-5 md:grid-cols-4 max-sm:rounded-2xl max-sm:border max-sm:border-line max-sm:bg-white max-sm:px-0 max-sm:shadow-lg max-sm:shadow-plum/5 sm:py-8">
       {t.highlights.map((highlight, i) => (
-        <li class="flex flex-col items-center gap-2.5 px-1 text-center text-[clamp(0.75rem,3.3vw,0.875rem)] leading-snug font-extrabold sm:flex-row sm:justify-center sm:gap-4 sm:px-4 sm:text-left sm:text-sm lg:text-lg">
+        <li class="flex flex-col items-center gap-2.5 border-[#e7dceb] px-2 text-center even:border-l md:not-first:border-l text-[clamp(0.75rem,3.3vw,0.875rem)] leading-snug font-extrabold sm:text-sm lg:flex-row lg:justify-center lg:gap-4 lg:px-4 lg:text-left xl:text-lg">
           <span class="grid size-10 shrink-0 place-items-center rounded-full bg-lavender text-violet-deep lg:size-12"><Icon name={highlightIcons[i]} class="size-5 sm:size-6" /></span>
           <span class="max-sm:text-balance">{highlight}</span>
         </li>
@@ -55,8 +55,8 @@ const highlightIcons = ['pin', 'clock', 'check'] as const;
     <h2 id="process-title" class="display-title text-center text-4xl text-balance sm:text-5xl">{c.processNav}</h2>
     <ol class="mt-9 grid list-none gap-y-6 sm:grid-cols-3" role="list">
       {t.steps.map(([step, description], i) => (
-        <li class="relative flex items-start gap-4 sm:flex-col sm:items-center sm:px-4 sm:text-center sm:not-last:after:absolute sm:not-last:after:top-6 sm:not-last:after:left-[65%] sm:not-last:after:w-[70%] sm:not-last:after:border-t sm:not-last:after:border-solid sm:not-last:after:border-[#e4d7f0]">
-          <span aria-hidden="true" class="grid size-12 shrink-0 place-items-center rounded-full bg-violet-primary text-lg font-extrabold text-white">{i + 1}</span>
+        <li class="relative flex items-start gap-4 sm:flex-col sm:items-center sm:px-4 sm:text-center sm:not-last:after:absolute sm:not-last:after:top-5.5 lg:not-last:after:top-6 sm:not-last:after:left-[65%] sm:not-last:after:w-[70%] sm:not-last:after:border-t sm:not-last:after:border-solid sm:not-last:after:border-[#e4d7f0]">
+          <span aria-hidden="true" class="grid size-11 shrink-0 place-items-center rounded-full bg-violet-primary text-base font-extrabold text-white tabular-nums lg:size-12">{i + 1}</span>
           <div>
             <h3 class="text-base leading-snug font-bold text-balance lg:text-lg">{step}</h3>
             <p class="mt-2 max-w-[36ch] text-sm leading-6 text-pretty text-muted">{description}</p>

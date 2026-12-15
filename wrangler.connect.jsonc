@@ -1,0 +1,14 @@
+{
+  "name": "gastronom-connect",
+  "main": "worker.js",
+  "compatibility_date": "2026-06-01",
+  "assets": {
+    "directory": "./dist/connect",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/inquiry"]
+  },
+  "send_email": [
+    { "name": "EMAIL", "destination_address": "vedran@gastronom-connect.com" }
+  ]
+}

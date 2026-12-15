@@ -1,32 +1,29 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { onRequestPost } from '../functions/api/inquiry.js';
+import worker from '../worker.js';
 
 test('Connect sends only valid inquiries to the fixed recipient and checks delivery status', async (t) => {
   const origin = 'https://gastronom-connect.com';
-  const env = { EMAIL_ACCOUNT_ID: 'test', EMAIL_API_TOKEN: 'test', EMAIL_FROM: 'form@example.org' };
-  const submit = (email, source = origin) => onRequestPost({
-    env,
-    request: new Request(origin + '/api/inquiry', {
+  const send = t.mock.fn(async () => ({ messageId: 'test-id' }));
+  const env = { EMAIL: { send } };
+  const submit = (email, source = origin) => worker.fetch(new Request(origin + '/api/inquiry', {
       method: 'POST',
       headers: { origin: source, 'content-type': 'application/json' },
       body: JSON.stringify({ contact: 'Bistro', email, message: 'A cook', to: 'other@example.com' }),
-    }),
-  });
-  const recipient = 'gabricvedran1@gmail.com';
+    }), env);
+  const recipient = 'vedran@gastronom-connect.com';
   const reply = 'bistro@example.com';
-  let queued = [recipient];
-  const api = t.mock.method(globalThis, 'fetch', async () => Response.json({ success: true, result: { queued } }));
   assert.equal((await submit('invalid')).status, 400);
   assert.equal((await submit(reply, 'https://other.example')).status, 403);
-  assert.equal(api.mock.callCount(), 0);
+  assert.equal(send.mock.callCount(), 0);
   assert.deepEqual(await (await submit(reply)).json(), { sent: true });
-  const payload = JSON.parse(api.mock.calls[0].arguments[1].body);
+  const payload = send.mock.calls[0].arguments[0];
+  assert.equal(payload.from, 'noreply@gastronom-connect.com');
   assert.equal(payload.to, recipient);
-  assert.equal(payload.reply_to, reply);
+  assert.equal(payload.replyTo, reply);
   assert.equal(payload.text, 'Bistro\nbistro@example.com\n\nA cook');
-  queued = [];
+  send.mock.mockImplementation(async () => { throw new Error('Rejected'); });
   assert.equal((await submit(reply)).status, 502);
 });
 
@@ -45,7 +42,7 @@ const sites = {
   jobs: {
     brand: 'Gastronom Jobs',
     origin: jobsSetting ? new URL(jobsSetting).origin : undefined,
-    paths: { '/': 'sl', '/bs/': 'bs', '/sr/': 'sr-Latn' },
+    paths: { '/': 'sl', '/bs/': 'bs', '/sr/': 'sr-Latn', '/en/': 'en' },
   },
 };
 
@@ -83,19 +80,19 @@ for (const [target, site] of Object.entries(sites)) {
       if (peer.origin) assert.ok(!navigation.includes(`href="${peer.origin}`));
       if (target === 'connect') {
         assert.ok(html.includes('href="#povprasevanje"'));
-        assert.ok(html.includes(lang === 'en' ? '€900' : '900 €'));
+        assert.doesNotMatch(html, /€\s*900|900\s*€/);
+        assert.ok(html.includes(lang === 'en' ? 'No upfront payment.' : 'Brez vnaprejšnjega plačila.'));
         assert.ok(!html.includes('href="#viber"'));
         const inquiry = html.match(/<section id="povprasevanje"[^>]*>(.*?)<\/main>/s)?.[1];
         assert.ok(inquiry && html.indexOf('id="faq-title"') < html.indexOf('id="povprasevanje"'));
         assert.match(inquiry.match(/<a\b[^>]*>/)?.[0] ?? '', /href="tel:[^"]+"/);
         assert.match(inquiry, /href="mailto:[^"]+"/);
         const form = inquiry.match(/<form id="employer-form"[^>]*>(.*?)<\/form>/s);
-        if (form) {
-          const fields = [...form[1].matchAll(/<(?:input|textarea) (?:[^>]*? )?name="([^"]+)"/g)].map(([, name]) => name);
-          assert.deepEqual(fields, ['contact', 'email', 'message']);
-          assert.match(form[0], /^<form [^>]+method="post"[^>]+hidden/);
-          assert.ok(form[0].includes('action="/api/inquiry"'));
-        }
+        assert.ok(form, `Missing inquiry form on ${route}`);
+        const fields = [...form[1].matchAll(/<(?:input|textarea) (?:[^>]*? )?name="([^"]+)"/g)].map(([, name]) => name);
+        assert.deepEqual(fields, ['contact', 'email', 'message']);
+        assert.match(form[0], /^<form [^>]+method="post"[^>]+hidden/);
+        assert.ok(form[0].includes('action="/api/inquiry"'));
       } else {
         assert.ok(html.includes('href="#viber"'));
         assert.ok(!html.includes('id="employer-form"') && !html.includes('href="#povprasevanje"'));
@@ -119,16 +116,15 @@ for (const [target, site] of Object.entries(sites)) {
 }
 
 test('Gastronom Jobs locales share the same Viber CTA when configured', () => {
-  const links = (route) => [...page('jobs', route).matchAll(/href="((?:https:\/\/[^"\/]*viber\.com|https:\/\/vb\.me|mailto:[^"]+\?subject=(?:Pozivnica|Povabilo))[^"]*)"/g)]
+  const links = (route) => [...page('jobs', route).matchAll(/href="((?:https:\/\/[^"\/]*viber\.com|https:\/\/vb\.me|mailto:[^"]+\?subject=(?:Pozivnica|Povabilo|Invitation))[^"]*)"/g)]
     .map(([, url]) => url);
   const ctas = Object.keys(sites.jobs.paths).map(links);
   for (const entry of ctas) assert.equal(entry.length, 2);
   const invites = ctas.flat().filter((url) => url.startsWith('https:'));
   if (invites.length) {
-    assert.equal(invites.length, 6);
+    assert.equal(invites.length, ctas.length * 2);
     assert.equal(new Set(invites).size, 1);
   }
-  assert.ok(!exists('jobs', 'en/index.html'));
 });
 
 test('legacy paths redirect from Connect to their intended site', () => {

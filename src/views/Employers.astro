@@ -6,12 +6,13 @@ import Faq from '../components/Faq.astro';
 import EmployerForm from '../components/EmployerForm.astro';
 import diningRoom from '../assets/dining-room.jpg';
 import { common, employers } from '../lib/copy';
-import { email, mail, phone, showEmployerForm, tel, type EmployerLang } from '../lib/site';
+import { email, mail, phone, tel, type EmployerLang } from '../lib/site';
 
 interface Props { lang: EmployerLang }
 const { lang } = Astro.props;
 const t = employers[lang];
 const c = common[lang];
+const roleIcons = ['chef', 'pot', 'pizza', 'cloche', 'cocktail', 'bed', 'bell'] as const;
 const statIcons = ['clock', 'globe', 'check'] as const;
 ---
 <Site lang={lang} audience="employers" title={t.title} description={t.description}>
@@ -27,8 +28,8 @@ const statIcons = ['clock', 'globe', 'check'] as const;
           <h1 class="display-title text-[clamp(1.85rem,8.5vw,4.2rem)] sm:text-[clamp(3rem,7.3vw,4.25rem)] lg:text-[clamp(3rem,4.8vw,3.95rem)]">{t.heading}<br /><em class="display-accent text-violet-deep">{t.accent}</em></h1>
           <p class="mt-4 max-w-[46ch] text-base leading-7 text-muted sm:mt-5">{t.description}</p>
           <div class="mt-5 flex flex-wrap items-center gap-3 sm:mt-7">
-            <a class="button button-solid min-h-13 rounded-full" href="#povprasevanje">{t.action}</a>
-            <a class="button min-h-13 rounded-full border border-violet-primary text-violet-deep hover:bg-lavender" href={tel}><Icon name="phone" class="size-4 shrink-0" />{c.call}</a>
+            <a class="button button-solid min-h-13 rounded-full" href={tel}><Icon name="phone" class="size-4 shrink-0" />{c.call}</a>
+            <a class="button min-h-13 rounded-full border border-violet-primary text-violet-deep hover:bg-lavender" href="#povprasevanje">{t.action}</a>
           </div>
         </div>
       </div>
@@ -49,6 +50,30 @@ const statIcons = ['clock', 'globe', 'check'] as const;
     </div>
   </section>
 
+  <section aria-labelledby="roles-title" class="wrap">
+    <div class="border-b border-line py-12 text-center sm:py-16">
+      <h2 id="roles-title" class="display-title text-4xl text-balance sm:text-5xl">{t.rolesTitle}</h2>
+      <ul class="mt-8 grid grid-cols-2 gap-x-3 gap-y-7 text-sm leading-snug font-extrabold sm:mt-10 sm:grid-cols-4 sm:gap-y-9 lg:grid-cols-8 xl:text-base">
+        {t.roles.map((role, i) => (
+          <li class="flex flex-col items-center gap-3 text-balance">
+            <span class="grid size-16 place-items-center rounded-2xl bg-lavender text-violet-deep xl:size-18">
+              <Icon name={roleIcons[i]} class="size-8" />
+            </span>
+            {role}
+          </li>
+        ))}
+        <li>
+          <a href="#povprasevanje" class="group inline-flex flex-col items-center gap-3 rounded-xl text-violet-deep underline underline-offset-4">
+            <span class="grid size-16 place-items-center rounded-2xl bg-violet-primary text-white transition-colors group-hover:bg-violet-deep xl:size-18">
+              <Icon name="plus" class="size-8" />
+            </span>
+            {t.otherRole}
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
   <section id="postopek" aria-labelledby="process-title" class="wrap py-14 sm:py-18 lg:py-20">
     <p class="kicker flex items-center gap-2.5 text-violet-deep">
       <span aria-hidden="true" class="h-px w-5 bg-violet-primary"></span>{c.processLabel}
@@ -64,7 +89,7 @@ const statIcons = ['clock', 'globe', 'check'] as const;
           {i < t.steps.length - 1 && (
             <span aria-hidden="true" class="absolute top-13 bottom-2 left-5.5 w-px bg-[#d2bbea] lg:top-6 lg:right-3 lg:left-15 lg:h-px lg:w-auto"></span>
           )}
-          <span aria-hidden="true" class="row-span-2 grid size-11 place-items-center rounded-full bg-violet-primary text-base font-extrabold text-white tabular-nums lg:row-span-1 lg:mb-5 lg:size-12">{String(i + 1).padStart(2, '0')}</span>
+          <span aria-hidden="true" class="row-span-2 grid size-11 place-items-center rounded-full bg-violet-primary text-base font-extrabold text-white tabular-nums lg:row-span-1 lg:mb-5 lg:size-12">{i + 1}</span>
           <h3 class="self-center text-lg leading-snug font-extrabold tracking-tight text-balance lg:max-w-[16ch] lg:self-start lg:text-xl">{heading}</h3>
           <p class="mt-2 max-w-[60ch] text-[0.9375rem] leading-6 text-pretty text-muted lg:mt-3 lg:leading-7">{description}</p>
         </li>
@@ -76,17 +101,25 @@ const statIcons = ['clock', 'globe', 'check'] as const;
     <div class="grid items-center gap-4 rounded-[1.5rem] border border-[#e4d7f0] bg-[#f0e7f8] p-6 sm:grid-cols-[1fr_1fr] sm:gap-7 sm:rounded-[2rem] sm:p-9 lg:grid-cols-[0.8fr_1.2fr] lg:gap-13 xl:px-12">
       <div>
         <p class="kicker text-violet-deep">{t.termsLabel}</p>
-        <h2 id="terms-title" class="mt-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 text-base font-extrabold sm:text-lg"><span class="display-title text-5xl text-violet-deep sm:text-6xl">{lang === 'en' ? '€900' : '900 €'}</span> {t.termsTitle}</h2>
+        <h2 id="terms-title" class="display-title mt-3 text-3xl text-violet-deep lg:text-4xl">{t.termsTitle}</h2>
+        <a href={tel} class="button button-solid mt-5 min-h-12 rounded-full"><Icon name="phone" class="size-4" />{phone}</a>
       </div>
-      <p class="max-w-[46ch] text-base leading-7 text-muted sm:border-l sm:border-[#d9c9e5] sm:pl-7 lg:pl-9 lg:text-lg lg:leading-8">{t.termsText}</p>
+      <ul class="space-y-3 leading-6 sm:border-l sm:border-[#d9c9e5] sm:pl-7 lg:pl-9 lg:text-lg">
+        {t.terms.map((term) => (
+          <li class="flex items-start gap-3">
+            <Icon name="check" class="mt-0.5 size-5 shrink-0 text-violet-deep" />
+            {term}
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
   <Faq lang={lang} items={t.faq} />
 
   <section id="povprasevanje" aria-labelledby="inquiry-title" class="bg-[#2c1941] text-white">
-    <div class:list={['wrap grid items-center gap-8 py-12 sm:gap-10 sm:py-16 lg:py-20', showEmployerForm && 'lg:grid-cols-[0.8fr_1.2fr] lg:gap-13 xl:gap-18']}>
-      <div class:list={['grid items-center gap-6', !showEmployerForm && 'md:grid-cols-2 md:gap-12']}>
+    <div class="wrap grid items-center gap-8 py-12 sm:gap-10 sm:py-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-13 lg:py-20 xl:gap-18">
+      <div class="grid items-center gap-6">
         <div>
           <p class="kicker text-lilac">{t.actionNav}</p>
           <h2 id="inquiry-title" class="display-title mt-3 max-w-[16ch] text-4xl text-pretty sm:text-5xl lg:text-[3.55rem]">{t.inquiryTitle}</h2>
@@ -100,7 +133,7 @@ const statIcons = ['clock', 'globe', 'check'] as const;
           </div>
         </div>
       </div>
-      {showEmployerForm && <EmployerForm lang={lang} />}
+      <EmployerForm lang={lang} />
     </div>
   </section>
 </Site>

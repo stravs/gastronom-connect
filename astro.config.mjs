@@ -49,12 +49,6 @@ export default defineConfig({
       name: 'deployment-files',
       hooks: {
         async 'astro:build:done'({ dir }) {
-          // Both Pages projects see the root functions directory. Jobs is static only.
-          await writeFile(new URL('_routes.json', dir), JSON.stringify({
-            version: 1,
-            include: ['/api/inquiry'],
-            exclude: isJobs ? ['/*'] : [],
-          }));
           if (site) {
             await writeFile(new URL('robots.txt', dir), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap-index.xml\n`);
           }
