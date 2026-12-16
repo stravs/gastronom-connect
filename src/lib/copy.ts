@@ -204,7 +204,7 @@ export const candidates = {
       ['Povezat ćemo vas s vlasnikom.', 'S vlasnikom razgovarate o poslu i dogovarate sljedeći korak.'],
     ],
     warningTitle: 'Niste sigurni je li oglas naš?',
-    warningText: 'Ako sumnjate u vjerodostojnost oglasa koji se poziva na Gastronom Jobs ili Gastronom Connect ili netko od vas traži novac za posredovanje, javite se Vedranu. Nikada ne tražimo dokumente.',
+    warningText: 'Ako sumnjate u vjerodostojnost oglasa koji se poziva na Gastronom Jobs ili netko od vas traži novac za posredovanje, javite se Vedranu. Nikada ne tražimo dokumente.',
     faq: [
       ['Moram li platiti uslugu?', 'Ne. Naša je usluga besplatna za kandidate.'],
       ['Je li smještaj osiguran?', 'Ovisi o ponudi. U svakom oglasu navodimo je li smještaj dostupan i što još trebate dogovoriti s poslodavcem.'],
@@ -235,7 +235,7 @@ export const candidates = {
       ['We’ll introduce you to the owner.', 'Discuss the job with the owner and agree on the next step.'],
     ],
     warningTitle: 'Not sure if a job listing is ours?',
-    warningText: 'If a listing claims to be from Gastronom Jobs or Gastronom Connect and you’re unsure it’s genuine, check with Vedran. Contact him if anyone asks you to pay a recruitment fee. We never ask for documents.',
+    warningText: 'If a listing claims to be from Gastronom Jobs and you’re unsure it’s genuine, check with Vedran. Contact him if anyone asks you to pay a recruitment fee. We never ask for documents.',
     faq: [
       ['Do I have to pay for this service?', 'No. Our service is free for job seekers.'],
       ['Is accommodation provided?', 'It depends on the job. Each listing explains whether accommodation is available and what you still need to agree on with the employer.'],
@@ -266,7 +266,7 @@ export const candidates = {
       ['Povežemo vas z lastnikom.', 'Z lastnikom se pogovorite o delu in se dogovorite za naslednji korak.'],
     ],
     warningTitle: 'Niste prepričani, ali je oglas naš?',
-    warningText: 'Če se oglas neupravičeno sklicuje na Gastronom Jobs ali Gastronom Connect oziroma od vas zahteva plačilo za posredovanje, preverite ponudbo pri Vedranu. Nikoli ne zahtevamo dokumentov.',
+    warningText: 'Če se oglas neupravičeno sklicuje na Gastronom Jobs oziroma od vas zahteva plačilo za posredovanje, preverite ponudbo pri Vedranu. Nikoli ne zahtevamo dokumentov.',
     faq: [
       ['Ali moram za storitev plačati?', 'Ne. Iskanje zaposlitve je za kandidate brezplačno.'],
       ['Je nastanitev zagotovljena?', 'Odvisno od ponudbe. Pri vsaki ponudbi posebej povemo, ali je nastanitev na voljo in kaj je še v dogovoru.'],
@@ -297,7 +297,7 @@ export const candidates = {
       ['Povezaćemo vas sa vlasnikom.', 'Sa vlasnikom razgovarate o poslu i dogovarate sledeći korak.'],
     ],
     warningTitle: 'Niste sigurni da je oglas naš?',
-    warningText: 'Ako se neko neovlašćeno poziva na Gastronom Jobs ili Gastronom Connect ili traži novac za posredovanje, proverite oglas kod Vedrana. Nikada ne tražimo da nam šaljete dokumenta.',
+    warningText: 'Ako se neko neovlašćeno poziva na Gastronom Jobs ili traži novac za posredovanje, proverite oglas kod Vedrana. Nikada ne tražimo da nam šaljete dokumenta.',
     faq: [
       ['Da li se usluga plaća?', 'Ne. Usluga traženja posla besplatna je za kandidate.'],
       ['Da li je smeštaj obezbeđen?', 'Zavisi od ponude. Za svaki posao kažemo da li je smeštaj dostupan i šta je još u dogovoru.'],
@@ -328,7 +328,7 @@ export const candidates = {
       ['Povezat ćemo vas s vlasnikom.', 'S vlasnikom razgovarate o poslu i dogovarate sljedeći korak.'],
     ],
     warningTitle: 'Niste sigurni je li oglas naš?',
-    warningText: 'Ako se oglas neovlašteno poziva na Gastronom Jobs ili Gastronom Connect ili traži novac za posredovanje, provjerite ga kod Vedrana. Nikada ne tražimo da nam šaljete dokumente.',
+    warningText: 'Ako se oglas neovlašteno poziva na Gastronom Jobs ili traži novac za posredovanje, provjerite ga kod Vedrana. Nikada ne tražimo da nam šaljete dokumente.',
     faq: [
       ['Moram li platiti uslugu?', 'Ne. Usluga traženja posla je besplatna za kandidate.'],
       ['Je li smještaj osiguran?', 'Zavisi od ponude. Za svaki posao navodimo je li smještaj dostupan i šta je još u dogovoru.'],

@@ -180,17 +180,10 @@ const structuredData = canonical && {
 
     <footer id="kontakt" class="bg-plum text-white">
       <div class="wrap">
-        <div class="grid gap-8 py-11 sm:grid-cols-2 sm:py-14 lg:grid-cols-[1.4fr_0.85fr_1fr]">
+        <div class="grid gap-8 py-11 sm:grid-cols-2 sm:py-14 lg:grid-cols-[1.2fr_0.7fr_1.15fr_1fr]">
           <div>
             <BrandMark href={here} audience={audience} footer />
             <p class="mt-1 max-w-xs text-sm leading-6 text-white/70">{t.description}</p>
-            <a href={otherSite.href} hreflang={otherSite.lang} class="group mt-5 inline-flex items-center gap-3 rounded-lg focus-visible:outline-white">
-              <img src={jobsIcon} alt="" width="40" height="40" class="size-10 shrink-0" />
-              <span>
-                <span class="block text-xs font-medium text-white/75">{otherSite.label}</span>
-                <span class="text-sm font-extrabold text-lilac underline-offset-4 group-hover:underline">{otherSite.name}</span>
-              </span>
-            </a>
           </div>
           <nav aria-label={`${brand} · ${t.language}`} class="space-y-3">
             <p class="kicker text-lilac">{t.language}</p>
@@ -205,6 +198,13 @@ const structuredData = canonical && {
             <a class="flex w-fit items-center gap-2.5 text-sm text-white/85 hover:text-lilac" href={tel}><Icon name="phone" class="size-4 text-lilac" />{phone}</a>
             <a class="flex w-fit items-center gap-2.5 break-all text-sm text-white/85 hover:text-lilac" href={`mailto:${email}`}><Icon name="mail" class="size-4 shrink-0 text-lilac" />{email}</a>
           </address>
+          <div class="space-y-3">
+            <p class="kicker text-lilac">{otherSite.label}</p>
+            <a href={otherSite.href} hreflang={otherSite.lang} class="inline-flex items-center gap-3 rounded-lg text-sm font-extrabold text-white underline-offset-4 hover:text-lilac hover:underline focus-visible:outline-white">
+              <img src={jobsIcon} alt="" width="40" height="40" class="size-10 shrink-0" />
+              {otherSite.name}
+            </a>
+          </div>
         </div>
         <div class="border-t border-white/15 py-5 text-xs font-semibold text-white/65">{company}</div>
       </div>
