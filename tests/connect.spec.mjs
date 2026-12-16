@@ -49,25 +49,6 @@ for (const locale of locales) {
   });
 }
 
-test('the dining room loops and can be paused and resumed', async ({ page }) => {
-  await page.goto('/en/');
-  const video = page.locator('#dining-room');
-  await expect(video).toHaveJSProperty('loop', true);
-  await expect(video).toHaveJSProperty('muted', true);
-  await page.getByRole('button', { name: 'Pause animation' }).click();
-  await expect(video).toHaveJSProperty('paused', true);
-  await page.getByRole('button', { name: 'Play animation' }).click();
-  await expect(video).toHaveJSProperty('paused', false);
-});
-
-test('reduced motion keeps the original photo without loading the loop', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/en/');
-  await expect(page.locator('main picture img')).toBeVisible();
-  await expect(page.locator('#dining-room')).toHaveJSProperty('currentSrc', '');
-  await expect(page.locator('#dining-room-toggle')).toBeHidden();
-});
-
 test('direct phone and email links are available without JavaScript', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
   try {

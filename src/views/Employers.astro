@@ -1,6 +1,5 @@
 ---
 import AudienceHero from '../components/AudienceHero.astro';
-import DiningRoomMotion from '../components/DiningRoomMotion.astro';
 import Site from '../layouts/Site.astro';
 import Icon from '../components/Icon.astro';
 import Faq from '../components/Faq.astro';
@@ -18,7 +17,6 @@ const statIcons = ['clock', 'globe', 'check'] as const;
 ---
 <Site lang={lang} audience="employers" image={diningRoom}>
   <AudienceHero t={t} image={diningRoom} employer>
-    <DiningRoomMotion slot="motion" lang={lang} />
     <div class="mt-8 flex flex-wrap items-center gap-3">
       <a class="button button-solid min-h-14 rounded-full px-6" href={tel}><Icon name="phone" class="size-5 shrink-0" />{c.call}</a>
       <a class="button min-h-14 rounded-full border border-violet-primary bg-white/80 px-6 text-violet-deep hover:bg-lavender" href="#povprasevanje">{t.action}</a>
