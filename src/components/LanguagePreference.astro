@@ -1,0 +1,74 @@
+---
+import Icon from './Icon.astro';
+import type { Lang } from '../lib/site';
+
+interface Props {
+  locales?: readonly { lang: Lang; path: string }[];
+}
+
+const prompts = {
+  en: ['View in English', 'Keep Slovenian'],
+  hr: ['Prikaži na hrvatskom', 'Ostani na slovenskom'],
+  bs: ['Prikaži na bosanskom', 'Ostani na slovenskom'],
+  'sr-Latn': ['Prikaži na srpskom', 'Ostani na slovenačkom'],
+};
+const choices = Astro.props.locales?.map(({ lang, path }) => ({
+  lang, path, prompt: lang === 'sl' ? null : prompts[lang],
+}));
+---
+{choices && (
+  <div id="language-offer" hidden class="bg-lavender text-plum">
+    <div class="flex items-center justify-center gap-3 px-3 py-1 text-xs sm:gap-4 sm:text-sm">
+      <Icon name="globe" class="hidden size-4 text-violet-deep min-[360px]:block" />
+      <a class="inline-flex min-h-10 items-center text-center font-extrabold text-violet-deep underline underline-offset-4 hover:text-plum"></a>
+      <span class="h-4 w-px shrink-0 bg-violet-deep/25"></span>
+      <button type="button" class="min-h-10 cursor-pointer font-semibold hover:underline"></button>
+    </div>
+  </div>
+)}
+
+<script define:vars={{ choices }}>
+  const key = 'gastronom-language';
+  function remember(lang) {
+    try { localStorage.setItem(key, lang); } catch { /* Storage is optional. */ }
+  }
+
+  document.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[hreflang][lang]');
+    if (link?.origin === location.origin) remember(link.hreflang);
+  });
+
+  // Only the bare homepage can use a saved preference. Never override a direct language or section link.
+  if (choices && location.pathname === '/' && !location.hash) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch { /* Use browser languages instead. */ }
+    const selected = choices.find(({ lang }) => lang === saved);
+    if (selected) {
+      if (selected.path !== '/' && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+        location.replace(selected.path + location.search);
+      }
+    } else {
+      for (const language of navigator.languages) {
+        const base = language.toLowerCase().split('-')[0];
+        const match = choices.find(({ lang }) => lang.split('-')[0] === base);
+        if (!match) continue;
+        if (!match.prompt) break;
+
+        const offer = document.getElementById('language-offer');
+        const link = offer.querySelector('a');
+        const stay = offer.querySelector('button');
+        offer.lang = link.lang = link.hreflang = match.lang;
+        link.href = match.path + location.search;
+        link.textContent = match.prompt[0];
+        stay.textContent = match.prompt[1];
+        stay.addEventListener('click', () => {
+          remember('sl');
+          offer.hidden = true;
+        });
+        offer.hidden = false;
+        break;
+      }
+    }
+  }
+</script>

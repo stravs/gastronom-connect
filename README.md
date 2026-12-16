@@ -4,9 +4,13 @@ Dve statični strani v enem repozitoriju, zgrajeni z Astro in Tailwind CSS 4. Vs
 
 **Gastronom Connect** je za delodajalce in gostuje na `gastronom-connect.com`. Slovenščina je na `/`, hrvaščina na `/hr/`, angleščina na `/en/`. Gradnja: `npm run build`, izhod: `dist/connect`.
 
-**Gastronom Jobs** je za iskalce dela in ima svojo domeno. Slovenščina je na `/`, bosanščina na `/bs/`, srbščina (latinica) na `/sr/`, hrvaščina na `/hr/`, angleščina na `/en/`. Vseh pet različic vodi v isto uradno skupino Viber. Gradnja: `npm run build:jobs`, izhod: `dist/jobs`.
+**Gastronom Jobs** je za iskalce dela in gostuje na `gastronom-jobs.com`. Slovenščina je na `/`, bosanščina na `/bs/`, srbščina (latinica) na `/sr/`, hrvaščina na `/hr/`, angleščina na `/en/`. Vseh pet različic vodi v isto uradno skupino Viber. Gradnja: `npm run build:jobs`, izhod: `dist/jobs`.
 
 Vstopne strani so v `src/connect/pages/` in `src/jobs/pages/`. Kontakt in povezave so v `src/lib/site.ts`, vsebina pa v `src/lib/copy.ts` in `src/lib/form-copy.ts`.
+
+## Izbira jezika
+
+Na začetni strani `/` obiskovalcu ponudimo prvi podprti jezik iz nastavitev brskalnika. Če je to slovenščina ali ni ustreznega jezika, predloga ni. Brskalnik si v `localStorage` zapomni samo izrecno izbiro, za vsako domeno posebej. Ob naslednjem obisku `/` se odpre izbrani jezik. Neposredne povezave do jezikovnih različic in razdelkov ostanejo nespremenjene. Brez JavaScripta ali dostopa do shrambe ostane na voljo ročna izbira jezika.
 
 ## Lokalni zagon
 
@@ -42,9 +46,9 @@ Za lokalni preizkus zaženite `npm run build` in nato `npx wrangler dev --config
 
 Za Connect uporabite `npm run build` in ukaz za objavo `npx wrangler deploy --config wrangler.connect.jsonc`. Ime v konfiguraciji mora ustrezati obstoječemu Workerju. Za Jobs uporabite `npm run build:jobs` in statično mapo `dist/jobs`. Za oba izberite vejo `main`, pustite korensko mapo prazno in uporabite Node.js 24. Vsakemu projektu dodajte njegovo domeno.
 
-V obeh projektih nastavite `PUBLIC_JOBS_SITE_URL` na potrjeno osnovno povezavo HTTPS do domene Gastronom Jobs, brez podstrani. Lokalno jo nastavite kot okoljsko spremenljivko pred zagonom gradnje in testov. Brez nje je Jobs pripravljen za predogled, vendar ima oznako `noindex` in nima kanoničnih povezav ali zemljevida strani. Connect preusmeri stare naslove za iskalce dela šele, ko je domena Jobs nastavljena.
+Domeni `https://gastronom-connect.com` in `https://gastronom-jobs.com` sta določeni v `src/lib/brands.mjs`. Dodatne nastavitve niso potrebne. Če želite za Jobs uporabiti drugo domeno, pred gradnjo obeh projektov in zagonom testov nastavite okoljsko spremenljivko `PUBLIC_JOBS_SITE_URL` na njen naslov HTTPS brez podstrani.
 
-Ko je domena nastavljena, Connect preusmeri stare naslove za iskalce dela na ustrezne strani Jobs. Vsaka domena objavi svoj zemljevid strani `/sitemap-index.xml` in poveže samo svoje jezikovne različice. Vklop Cloudflare Web Analytics uredite ločeno za vsako domeno po potrditvi politike zasebnosti. Repozitorij ne vključuje sledilne skripte ali žetona.
+Connect preusmeri stare naslove za iskalce dela na ustrezne strani Jobs. Vsaka domena objavi svoj zemljevid strani `/sitemap-index.xml` in poveže samo svoje jezikovne različice. Vklop Cloudflare Web Analytics uredite ločeno za vsako domeno po potrditvi politike zasebnosti. Repozitorij ne vključuje sledilne skripte ali žetona.
 
 ## Iskalniki in pomočniki z umetno inteligenco
 

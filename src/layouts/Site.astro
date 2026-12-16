@@ -4,13 +4,14 @@ import type { ImageMetadata } from 'astro';
 import '../styles/global.css';
 import connectLogo from '../../gastronom-logo.jpeg?url';
 import jobsIcon from '../assets/jobs-icon.png?url';
-import { connectOrigin } from '../lib/brands.mjs';
+import { connectOrigin, jobsOrigin } from '../lib/brands.mjs';
 import BrandMark from '../components/BrandMark.astro';
+import LanguagePreference from '../components/LanguagePreference.astro';
 import Icon from '../components/Icon.astro';
 import { candidates, common, employers } from '../lib/copy';
 import {
-  company, email, employerLanguages, phone, privacyUrl, tel,
-  workerLanguages, type EmployerLang, type WorkerLang,
+  company, email, employerLanguages, employerPaths, phone, privacyUrl, tel,
+  workerLanguages, workerPaths, type EmployerLang, type WorkerLang,
 } from '../lib/site';
 
 type Props = { image: ImageMetadata } & (
@@ -23,6 +24,10 @@ const brand = isEmployer ? 'Gastronom Connect' : 'Gastronom Jobs';
 const locales = isEmployer ? employerLanguages : workerLanguages;
 const currentLocale = locales.find((item) => item.lang === lang)!;
 const here = currentLocale.path;
+const employerLang = lang === 'bs' || lang === 'sr-Latn' ? 'hr' : lang;
+const otherSite = isEmployer
+  ? { name: 'Gastronom Jobs', label: candidates[lang].label, lang, href: new URL(workerPaths[lang], jobsOrigin) }
+  : { name: 'Gastronom Connect', label: employers[employerLang].label, lang: employerLang, href: new URL(employerPaths[employerLang], connectOrigin) };
 const origin = Astro.site;
 const canonical = origin && new URL(here, origin);
 const { title, summary: description, imageAlt } = isEmployer ? employers[lang] : candidates[lang];
@@ -117,6 +122,7 @@ const structuredData = canonical && {
   <body>
     <a class="sr-only z-50 focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2" href="#vsebina">{t.skip}</a>
 
+    <LanguagePreference locales={lang === 'sl' ? locales : undefined} />
     <header class="relative z-10 border-b border-white/10 bg-plum text-white">
       <div class="wrap flex h-[4.55rem] items-center justify-between gap-2 max-[359px]:px-3 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-4">
         <BrandMark href={here} audience={audience} />
@@ -178,6 +184,15 @@ const structuredData = canonical && {
           <div>
             <BrandMark href={here} audience={audience} footer />
             <p class="mt-1 max-w-xs text-sm leading-6 text-white/70">{t.description}</p>
+            <a href={otherSite.href} hreflang={otherSite.lang} class="group mt-5 inline-flex items-center gap-3 rounded-lg focus-visible:outline-white">
+              <span class="grid size-10 shrink-0 place-items-center rounded-full bg-white/10 text-lilac group-hover:bg-white/15">
+                <Icon name={isEmployer ? 'briefcase' : 'users'} class="size-5" />
+              </span>
+              <span>
+                <span class="block text-xs font-medium text-white/75">{otherSite.label}</span>
+                <span class="text-sm font-extrabold text-lilac underline-offset-4 group-hover:underline">{otherSite.name}</span>
+              </span>
+            </a>
           </div>
           <nav aria-label={`${brand} · ${t.language}`} class="space-y-3">
             <p class="kicker text-lilac">{t.language}</p>

@@ -41,7 +41,7 @@ const sites = {
   },
   jobs: {
     brand: 'Gastronom Jobs',
-    origin: jobsSetting ? new URL(jobsSetting).origin : undefined,
+    origin: jobsSetting ? new URL(jobsSetting).origin : 'https://gastronom-jobs.com',
     paths: { '/': 'sl', '/bs/': 'bs', '/sr/': 'sr-Latn', '/hr/': 'hr', '/en/': 'en' },
   },
 };
@@ -72,39 +72,38 @@ for (const [target, site] of Object.entries(sites)) {
       for (const [path, language] of Object.entries(site.paths)) {
         assert.match(html, new RegExp(`href="${path}"[^>]+hreflang="${language}"`));
       }
-      if (site.origin) {
-        const canonical = site.origin + route;
-        assert.ok(html.includes(`<link rel="canonical" href="${canonical}">`));
-        const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
-        assert.equal(schema.url, canonical);
-        assert.equal(schema.inLanguage, lang);
-        assert.equal(schema.isPartOf.name, site.brand);
-        assert.equal(schema.isPartOf.publisher['@id'], schema.mainEntity.provider['@id']);
-        assert.equal(new URL(schema.image).origin, site.origin);
-        assert.ok(exists(target, new URL(schema.image).pathname.slice(1)));
-        assert.ok(html.includes(`property="og:image" content="${schema.image}"`));
-        const guidePath = `guides/${lang}.md`;
-        const guide = read(target, guidePath);
-        assert.ok(guide.includes(`[${schema.name}](${canonical})`));
-        assert.ok(guide.includes(html.match(/<summary [^>]*>([^<]+)<span/s)[1].trim()));
-        assert.doesNotMatch(guide, /<form|\/api\/inquiry|invite\.viber\.com/);
-        assert.ok(html.includes(`type="text/markdown" href="${site.origin}/${guidePath}"`));
-        assert.ok(read(target, 'llms.txt').includes(`(${site.origin}/${guidePath})`));
-        assert.deepEqual(alternates, [
-          ...Object.entries(site.paths).map(([path, language]) => [language, site.origin + path]),
-          ['x-default', site.origin + '/'],
-        ]);
-      } else {
-        assert.ok(html.includes('name="robots" content="noindex"'));
-        assert.ok(!html.includes('rel="canonical"'));
-        assert.doesNotMatch(html, /application\/ld\+json|text\/markdown/);
-        assert.ok(!exists(target, 'llms.txt') && !exists(target, 'guides/'));
-        assert.deepEqual(alternates, []);
-      }
+      assert.doesNotMatch(html, /name="robots" content="[^"]*noindex/);
+      const canonical = site.origin + route;
+      assert.ok(html.includes(`<link rel="canonical" href="${canonical}">`));
+      const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+      assert.equal(schema.url, canonical);
+      assert.equal(schema.inLanguage, lang);
+      assert.equal(schema.isPartOf.name, site.brand);
+      assert.equal(schema.isPartOf.publisher['@id'], schema.mainEntity.provider['@id']);
+      assert.equal(new URL(schema.image).origin, site.origin);
+      assert.ok(exists(target, new URL(schema.image).pathname.slice(1)));
+      assert.ok(html.includes(`property="og:image" content="${schema.image}"`));
+      const guidePath = `guides/${lang}.md`;
+      const guide = read(target, guidePath);
+      assert.ok(guide.includes(`[${schema.name}](${canonical})`));
+      assert.ok(guide.includes(html.match(/<summary [^>]*>([^<]+)<span/s)[1].trim()));
+      assert.doesNotMatch(guide, /<form|\/api\/inquiry|invite\.viber\.com/);
+      assert.ok(html.includes(`type="text/markdown" href="${site.origin}/${guidePath}"`));
+      assert.ok(read(target, 'llms.txt').includes(`(${site.origin}/${guidePath})`));
+      assert.deepEqual(alternates, [
+        ...Object.entries(site.paths).map(([path, language]) => [language, site.origin + path]),
+        ['x-default', site.origin + '/'],
+      ]);
       const peer = target === 'connect' ? sites.jobs : sites.connect;
-      const navigation = [...html.matchAll(/<nav\b[^>]*>.*?<\/nav>/gs)].map(([nav]) => nav).join('');
-      assert.ok(!navigation.includes(`>${peer.brand}</a>`));
-      if (peer.origin) assert.ok(!navigation.includes(`href="${peer.origin}`));
+      assert.ok(!header.includes(`href="${peer.origin}`));
+      const footer = html.match(/<footer\b[^>]*>(.*?)<\/footer>/s)[1];
+      const peerRoute = Object.hasOwn(peer.paths, route) ? route : '/hr/';
+      const peerLinks = [...footer.matchAll(/<a href="(https:[^"]+)" hreflang="([^"]+)"[^>]*>(.*?)<\/a>/gs)];
+      assert.equal(peerLinks.length, 1);
+      const [, href, language, content] = peerLinks[0];
+      assert.equal(href, peer.origin + peerRoute);
+      assert.equal(language, peer.paths[peerRoute]);
+      assert.ok(content.includes(peer.brand));
       if (target === 'connect') {
         assert.ok(html.includes('href="#povprasevanje"'));
         assert.doesNotMatch(html, /€\s*900|900\s*€/);
@@ -134,14 +133,9 @@ for (const [target, site] of Object.entries(sites)) {
     const html = read(target, '404.html');
     assert.ok(html.includes('name="robots" content="noindex"'));
     for (const route of Object.keys(site.paths)) assert.ok(html.includes(`href="${route}"`));
-    if (site.origin) {
-      const entries = [...read(target, 'sitemap-0.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url);
-      assert.deepEqual(entries.sort(), Object.keys(site.paths).map((route) => site.origin + route).sort());
-      assert.ok(read(target, 'robots.txt').includes(`Sitemap: ${site.origin}/sitemap-index.xml`));
-    } else {
-      assert.ok(!exists(target, 'sitemap-index.xml'));
-      assert.ok(!exists(target, 'robots.txt'));
-    }
+    const entries = [...read(target, 'sitemap-0.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url);
+    assert.deepEqual(entries.sort(), Object.keys(site.paths).map((route) => site.origin + route).sort());
+    assert.ok(read(target, 'robots.txt').includes(`Sitemap: ${site.origin}/sitemap-index.xml`));
   });
 }
 
@@ -163,15 +157,14 @@ test('legacy paths redirect from Connect to their intended site', () => {
     assert.equal(status, '301');
     return [from, to];
   }));
-  const destinations = { '/delodajalci/': '/', '/hr/poslodavci/': '/hr/' };
-  if (sites.jobs.origin) {
-    Object.assign(destinations, {
-      '/iskalci-dela/': sites.jobs.origin + '/',
-      '/bs/': sites.jobs.origin + '/bs/',
-      '/sr/': sites.jobs.origin + '/sr/',
-      '/hr/trazitelji-posla/': sites.jobs.origin + '/hr/',
-    });
-  }
+  const destinations = {
+    '/delodajalci/': '/',
+    '/hr/poslodavci/': '/hr/',
+    '/iskalci-dela/': sites.jobs.origin + '/',
+    '/bs/': sites.jobs.origin + '/bs/',
+    '/sr/': sites.jobs.origin + '/sr/',
+    '/hr/trazitelji-posla/': sites.jobs.origin + '/hr/',
+  };
   for (const [from, to] of Object.entries(destinations)) {
     assert.equal(rules[from], to);
     assert.equal(rules[from.slice(0, -1)], to);
@@ -179,5 +172,4 @@ test('legacy paths redirect from Connect to their intended site', () => {
   }
   assert.equal(Object.keys(rules).length, Object.keys(destinations).length * 2);
   assert.ok(!exists('jobs', '_redirects'));
-  if (!sites.jobs.origin) assert.ok(!exists('connect', 'sr/index.html'));
 });

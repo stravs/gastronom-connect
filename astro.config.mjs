@@ -5,33 +5,20 @@ import ranges from '@fontsource-variable/manrope/unicode.json' with { type: 'jso
 import { writeGuides } from './src/lib/guides.ts';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
-import { connectOrigin, connectPort, jobsPort } from './src/lib/brands.mjs';
+import { connectOrigin, jobsOrigin, connectPort, jobsPort } from './src/lib/brands.mjs';
 
 const isJobs = process.env.GASTRONOM_SITE === 'jobs';
 const target = isJobs ? 'jobs' : 'connect';
-const jobsSetting = process.env.PUBLIC_JOBS_SITE_URL?.trim();
-const jobsUrl = jobsSetting ? new URL(jobsSetting) : undefined;
-if (jobsUrl && (
-  jobsUrl.protocol !== 'https:' || jobsUrl.username || jobsUrl.password ||
-  jobsUrl.pathname !== '/' || jobsUrl.search || jobsUrl.hash || jobsUrl.origin === connectOrigin
-)) {
-  throw new Error('PUBLIC_JOBS_SITE_URL must be a separate HTTPS origin, without a path or credentials.');
-}
-
-const site = isJobs ? jobsUrl?.origin : connectOrigin;
+const site = isJobs ? jobsOrigin : connectOrigin;
 /** @type {Record<string, string>} */
-const redirects = {};
-if (!isJobs) {
-  Object.assign(redirects, { '/delodajalci': '/', '/hr/poslodavci': '/hr/' });
-  if (jobsUrl) {
-    Object.assign(redirects, {
-      '/iskalci-dela': jobsUrl.href,
-      '/bs': new URL('/bs/', jobsUrl).href,
-      '/sr': new URL('/sr/', jobsUrl).href,
-      '/hr/trazitelji-posla': new URL('/hr/', jobsUrl).href,
-    });
-  }
-}
+const redirects = isJobs ? {} : {
+  '/delodajalci': '/',
+  '/hr/poslodavci': '/hr/',
+  '/iskalci-dela': `${jobsOrigin}/`,
+  '/bs': `${jobsOrigin}/bs/`,
+  '/sr': `${jobsOrigin}/sr/`,
+  '/hr/trazitelji-posla': `${jobsOrigin}/hr/`,
+};
 
 export default defineConfig({
   site,
@@ -64,15 +51,13 @@ export default defineConfig({
   },
   redirects,
   integrations: [
-    ...(site ? [sitemap({ filter: (url) => !Object.hasOwn(redirects, new URL(url).pathname.replace(/\/$/, '')) })] : []),
+    sitemap({ filter: (url) => !Object.hasOwn(redirects, new URL(url).pathname.replace(/\/$/, '')) }),
     {
       name: 'deployment-files',
       hooks: {
         async 'astro:build:done'({ dir }) {
-          if (site) {
-            await writeGuides(dir, site, isJobs);
-            await writeFile(new URL('robots.txt', dir), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap-index.xml\n`);
-          }
+          await writeGuides(dir, site, isJobs);
+          await writeFile(new URL('robots.txt', dir), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap-index.xml\n`);
           if (Object.keys(redirects).length) {
             const rules = Object.entries(redirects).flatMap(([from, to]) => [
               `${from} ${to} 301`,

@@ -1,5 +1,6 @@
 ---
 import { Font } from 'astro:assets';
+import LanguagePreference from './LanguagePreference.astro';
 import '../styles/global.css';
 import { employerLanguages, workerLanguages } from '../lib/site';
 
@@ -19,6 +20,7 @@ const locales = isEmployer ? employerLanguages : workerLanguages;
     <title>Strani ni mogoče najti | {brand}</title>
   </head>
   <body>
+    <LanguagePreference />
     <main class="wrap py-16 sm:py-24">
       <p class="kicker text-violet-deep">{brand} · 404</p>
       <h1 class="display-title mt-3 text-4xl sm:text-5xl">Strani ni mogoče najti.</h1>
