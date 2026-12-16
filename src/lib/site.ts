@@ -1,12 +1,13 @@
-export type EmployerLang = 'sl' | 'en';
-export type WorkerLang = 'sl' | 'en' | 'sr-Latn' | 'bs';
+export type EmployerLang = 'sl' | 'hr' | 'en';
+export type WorkerLang = EmployerLang | 'sr-Latn' | 'bs';
 export type Lang = EmployerLang | WorkerLang;
 
-export const employerPaths = { sl: '/', en: '/en/' } as const;
-export const workerPaths = { sl: '/', 'sr-Latn': '/sr/', bs: '/bs/', en: '/en/' } as const;
+export const employerPaths = { sl: '/', hr: '/hr/', en: '/en/' } as const;
+export const workerPaths = { sl: '/', 'sr-Latn': '/sr/', bs: '/bs/', hr: '/hr/', en: '/en/' } as const;
 
 export const employerLanguages = [
   { lang: 'sl', short: 'SL', label: 'Slovenščina', path: employerPaths.sl },
+  { lang: 'hr', short: 'HR', label: 'Hrvatski', path: employerPaths.hr },
   { lang: 'en', short: 'EN', label: 'English', path: employerPaths.en },
 ] as const;
 
@@ -14,6 +15,7 @@ export const workerLanguages = [
   { lang: 'sl', short: 'SL', label: 'Slovenščina', path: workerPaths.sl },
   { lang: 'bs', short: 'BS', label: 'Bosanski', path: workerPaths.bs },
   { lang: 'sr-Latn', short: 'SR', label: 'Srpski', path: workerPaths['sr-Latn'] },
+  { lang: 'hr', short: 'HR', label: 'Hrvatski', path: workerPaths.hr },
   { lang: 'en', short: 'EN', label: 'English', path: workerPaths.en },
 ] as const;
 

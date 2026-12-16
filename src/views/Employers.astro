@@ -1,5 +1,5 @@
 ---
-import { Picture } from 'astro:assets';
+import AudienceHero from '../components/AudienceHero.astro';
 import Site from '../layouts/Site.astro';
 import Icon from '../components/Icon.astro';
 import Faq from '../components/Faq.astro';
@@ -16,39 +16,26 @@ const roleIcons = ['chef', 'pot', 'pizza', 'cloche', 'cocktail', 'bed', 'bell'] 
 const statIcons = ['clock', 'globe', 'check'] as const;
 ---
 <Site lang={lang} audience="employers" title={t.title} description={t.description}>
-  <section class="border-b border-[#e7dceb] bg-[#f3edf6]">
-    <div class="wrap pt-5 pb-6 sm:pt-8 sm:pb-8 lg:pt-10 lg:pb-9">
-      <div class="isolate grid items-center lg:grid-cols-[34%_16%_50%]">
-        <figure class="relative aspect-[5/3] overflow-hidden rounded-[1.5rem] bg-plum sm:aspect-[2/1] lg:col-start-2 lg:col-span-2 lg:row-start-1 lg:aspect-[3/2] lg:rounded-[2rem]">
-          <Picture src={diningRoom} alt={t.imageAlt} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 800, 1120, 1440, 1760]} sizes="(min-width: 1280px) 782px, (min-width: 1024px) calc(66vw - 64px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)" priority class="absolute inset-0 size-full object-cover object-[50%_59%] lg:object-center" />
-        </figure>
+  <AudienceHero t={t} image={diningRoom} employer>
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <a class="button button-solid min-h-14 rounded-full px-6" href={tel}><Icon name="phone" class="size-5 shrink-0" />{c.call}</a>
+      <a class="button min-h-14 rounded-full border border-violet-primary bg-white/80 px-6 text-violet-deep hover:bg-lavender" href="#povprasevanje">{t.action}</a>
+    </div>
+  </AudienceHero>
 
-        <div class="relative z-10 mx-2 -mt-7 min-w-0 rounded-[1.5rem] border border-[#e7dde9] bg-[#fffdfb] px-4 pt-6 pb-5 shadow-lg shadow-plum/8 min-[360px]:px-5 sm:mx-8 sm:-mt-10 sm:p-8 lg:col-start-1 lg:col-span-2 lg:row-start-1 lg:mx-0 lg:mt-0 lg:max-w-[36rem] lg:rounded-[2rem] lg:p-8 xl:p-10">
-          <p class="kicker mb-4 flex items-center gap-2.5 text-violet-deep sm:mb-5"><span aria-hidden="true" class="h-px w-5 shrink-0 bg-violet-primary"></span>{t.label}</p>
-          <h1 class="display-title text-[clamp(1.85rem,8.5vw,4.2rem)] sm:text-[clamp(3rem,7.3vw,4.25rem)] lg:text-[clamp(3rem,4.8vw,3.95rem)]">{t.heading}<br /><em class="display-accent text-violet-deep">{t.accent}</em></h1>
-          <p class="mt-4 max-w-[46ch] text-base leading-7 text-muted sm:mt-5">{t.description}</p>
-          <div class="mt-5 flex flex-wrap items-center gap-3 sm:mt-7">
-            <a class="button button-solid min-h-13 rounded-full" href={tel}><Icon name="phone" class="size-4 shrink-0" />{c.call}</a>
-            <a class="button min-h-13 rounded-full border border-violet-primary text-violet-deep hover:bg-lavender" href="#povprasevanje">{t.action}</a>
+  <div class="relative max-sm:mx-3 max-sm:-mt-5 sm:border-y sm:border-[#e7dceb] sm:bg-[#f3edf6]">
+    <ul class="wrap divide-y divide-[#e7dceb] max-sm:rounded-2xl max-sm:border max-sm:border-line max-sm:bg-white max-sm:shadow-lg max-sm:shadow-plum/5 sm:grid sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:py-7">
+      {t.stats.map(([value, detail], i) => (
+        <li class="flex items-center gap-3 py-3.5 sm:items-start sm:py-0 sm:px-4 lg:items-center lg:gap-4 lg:px-6">
+          <span class="grid size-10 shrink-0 place-items-center rounded-full bg-lavender text-violet-deep lg:size-12"><Icon name={statIcons[i]} class="size-5 sm:size-6" /></span>
+          <div>
+            <p class="text-sm leading-snug font-extrabold lg:text-base">{value}</p>
+            <p class="mt-1 text-xs leading-snug text-muted lg:text-sm">{detail}</p>
           </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="wrap pb-7 sm:pb-9 lg:pb-10">
-      <ul class="divide-y divide-[#e7dceb] rounded-2xl border border-[#e7dceb] bg-white/60 px-4 sm:grid sm:grid-cols-3 sm:divide-y-0 sm:divide-x sm:px-0">
-        {t.stats.map(([value, detail], i) => (
-          <li class="flex items-center gap-3 py-3.5 sm:items-start sm:px-4 lg:items-center lg:gap-4 lg:px-6 lg:py-4">
-            <span class="grid size-9 shrink-0 place-items-center rounded-full bg-lavender text-violet-deep lg:size-10"><Icon name={statIcons[i]} class="size-[1.125rem]" /></span>
-            <div>
-              <p class="text-sm leading-snug font-extrabold">{value}</p>
-              <p class="mt-1 text-xs leading-snug text-muted">{detail}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
+        </li>
+      ))}
+    </ul>
+  </div>
 
   <section aria-labelledby="roles-title" class="wrap">
     <div class="border-b border-line py-12 text-center sm:py-16">

@@ -20,14 +20,13 @@ const site = isJobs ? jobsUrl?.origin : connectOrigin;
 /** @type {Record<string, string>} */
 const redirects = {};
 if (!isJobs) {
-  Object.assign(redirects, { '/delodajalci': '/', '/hr/poslodavci': '/' });
+  Object.assign(redirects, { '/delodajalci': '/', '/hr/poslodavci': '/hr/' });
   if (jobsUrl) {
     Object.assign(redirects, {
       '/iskalci-dela': jobsUrl.href,
       '/bs': new URL('/bs/', jobsUrl).href,
       '/sr': new URL('/sr/', jobsUrl).href,
-      '/hr': new URL('/bs/', jobsUrl).href,
-      '/hr/trazitelji-posla': new URL('/bs/', jobsUrl).href,
+      '/hr/trazitelji-posla': new URL('/hr/', jobsUrl).href,
     });
   }
 }

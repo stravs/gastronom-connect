@@ -1,5 +1,5 @@
 ---
-import { Picture } from 'astro:assets';
+import AudienceHero from '../components/AudienceHero.astro';
 import Site from '../layouts/Site.astro';
 import Icon from '../components/Icon.astro';
 import Faq from '../components/Faq.astro';
@@ -14,31 +14,16 @@ const c = common[lang];
 const groupLink = viberUrl ?? mail(t.subject, t.message);
 const groupAction = viberUrl ? t.action : t.fallbackAction;
 const groupIcon = viberUrl ? 'message' : 'mail';
-const highlightIcons = ['pin', 'clock', 'check', 'shield'] as const;
+const highlightIcons = ['pin', 'clock', 'shield', 'check'] as const;
 ---
 <Site lang={lang} audience="workers" title={t.title} description={t.description}>
-  <section class="relative isolate overflow-hidden bg-[#fffdfb] text-ink">
-    <div class="wrap py-10 sm:py-14 md:py-18 lg:py-21">
-      <div class="md:w-[53%]">
-        <p class="kicker mb-5 flex items-center gap-3 text-violet-deep">
-          <span aria-hidden="true" class="h-0.5 w-8 bg-violet-primary"></span>{t.label}
-        </p>
-        <h1 class="display-title text-[clamp(2.7rem,12vw,5rem)] md:text-[clamp(3rem,6.45vw,5.65rem)]">
-          {t.heading}<br />{t.accent}
-        </h1>
-        <p class="mt-6 max-w-[44ch] text-base leading-7 text-muted lg:text-lg lg:leading-8">{t.description}</p>
-        <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-2">
-          <a class="button min-h-14 rounded-full button-solid px-6" href={groupLink}>
-            <Icon name={groupIcon} class="size-5 shrink-0" />{groupAction}
-          </a>
-        </div>
-      </div>
+  <AudienceHero t={t} image={chef}>
+    <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-2">
+      <a class="button min-h-14 rounded-full button-solid px-6" href={groupLink}>
+        <Icon name={groupIcon} class="size-5 shrink-0" />{groupAction}
+      </a>
     </div>
-    <div class="relative -z-10 -mt-10 aspect-[1.65] md:absolute md:inset-y-0 md:right-0 md:mt-0 md:aspect-auto md:w-[65%]">
-      <Picture src={chef} alt={t.imageAlt} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 768, 1024, 1440, 1800]} sizes="(min-width: 768px) 65vw, 100vw" priority class="absolute inset-0 size-full object-cover object-[62%_85%]" />
-      <div class="absolute inset-0 bg-linear-to-b from-[#fffdfb] to-transparent to-35% md:bg-linear-to-r md:via-[#fffdfb]/95 md:via-25% md:to-57%"></div>
-    </div>
-  </section>
+  </AudienceHero>
 
   <div class="relative max-sm:mx-3 max-sm:-mt-5 sm:border-y sm:border-[#e7dceb] sm:bg-[#f3edf6]">
     <ul class="wrap grid grid-cols-2 gap-y-5 py-5 md:grid-cols-4 max-sm:rounded-2xl max-sm:border max-sm:border-line max-sm:bg-white max-sm:px-0 max-sm:shadow-lg max-sm:shadow-plum/5 sm:py-8">

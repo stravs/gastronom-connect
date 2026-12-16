@@ -1,37 +1,29 @@
 ---
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import Icon from './Icon.astro';
 
 interface Props {
-  label: string;
-  heading: string;
-  accent: string;
-  description: string;
+  t: { label: string; heading: string; accent: string; description: string; imageAlt: string };
   image: ImageMetadata;
-  alt: string;
-  actionHref: string;
-  actionText: string;
-  actionIcon?: 'message' | 'mail';
+  employer?: boolean;
 }
-const { label, heading, accent, description, image, alt, actionHref, actionText, actionIcon } = Astro.props;
+const { t, image, employer = false } = Astro.props;
 ---
-<section class="relative isolate overflow-hidden bg-plum text-white">
-  <div class="wrap grid lg:min-h-[30rem] lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch">
-    <div class="relative z-10 max-w-2xl py-11 sm:py-16 lg:pr-8">
-      <p class="kicker mb-5 flex items-center gap-3 text-lilac"><span aria-hidden="true" class="h-px w-6 bg-lilac"></span>{label}</p>
-      <h1 class="display-title text-[clamp(2.45rem,4.35vw,4.05rem)]">{heading}<br /><em class="display-accent text-lilac">{accent}</em></h1>
-      <p class="mt-6 max-w-[34rem] text-[0.975rem] leading-7 text-white/80 sm:text-lg sm:leading-8">{description}</p>
-      <div class="mt-7 flex flex-wrap gap-3">
-        <a class="button button-solid" href={actionHref}>{actionIcon && <Icon name={actionIcon} class="size-4.5" />}{actionText}</a>
-        <slot />
-      </div>
+<section class="relative isolate overflow-hidden bg-[#fffdfb] text-ink">
+  <div class="wrap py-10 sm:py-14 md:py-18 lg:py-21">
+    <div class="md:w-[53%]">
+      <p class="kicker mb-5 flex items-center gap-3 text-violet-deep">
+        <span aria-hidden="true" class="h-0.5 w-8 bg-violet-primary"></span>{t.label}
+      </p>
+      <h1 class:list={['display-title', employer ? 'text-[clamp(2rem,10vw,5rem)] md:text-[clamp(2.4rem,5.5vw,4.375rem)]' : 'text-[clamp(2.7rem,12vw,5rem)] md:text-[clamp(3rem,6.45vw,5.65rem)]']}>
+        {t.heading}<br />{t.accent}
+      </h1>
+      <p class="mt-6 max-w-[44ch] text-base leading-7 text-muted lg:text-lg lg:leading-8">{t.description}</p>
+      <slot />
     </div>
-    <div class="relative -mx-5 h-56 min-w-0 overflow-hidden sm:-mx-8 sm:h-72 lg:mx-0 lg:h-auto lg:min-h-full lg:overflow-visible">
-      <div class="absolute inset-0 lg:-right-[max(3rem,calc((100vw-74rem)/2))]">
-        <Picture src={image} alt={alt} formats={['avif','webp']} fallbackFormat="webp" widths={[480, 800, 1120, 1280]} sizes="(min-width: 1024px) 50vw, 100vw" priority class="absolute inset-0 size-full object-cover" />
-        <div aria-hidden="true" class="absolute inset-0 bg-linear-to-b from-plum to-transparent to-40% lg:bg-linear-to-r lg:to-25%"></div>
-      </div>
-    </div>
+  </div>
+  <div class:list={['relative -z-10 -mt-10 md:absolute md:inset-y-0 md:right-0 md:mt-0 md:aspect-auto', employer ? 'aspect-[3/2] md:w-[54%]' : 'aspect-[1.65] md:w-[65%]']}>
+    <Picture src={image} alt={t.imageAlt} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 768, 1024, 1440, 1800]} sizes={employer ? '(min-width: 768px) 54vw, 100vw' : '(min-width: 768px) 65vw, 100vw'} priority class:list={['absolute inset-0 size-full object-cover', employer ? 'object-[50%_32%]' : 'object-[62%_85%]']} />
+    <div class:list={['absolute inset-0 bg-linear-to-b from-[#fffdfb] to-transparent md:bg-linear-to-r md:via-[#fffdfb]/95', employer ? 'to-28% md:via-14% md:to-44%' : 'to-35% md:via-25% md:to-57%']}></div>
   </div>
 </section>

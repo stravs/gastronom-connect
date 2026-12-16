@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 const email = 'vedran@gastronom-connect.com';
 
 const locales = [
+  { route: '/hr/', lang: 'hr', send: 'Pošaljite upit', sent: 'Hvala na upitu.' },
   { route: '/', lang: 'sl', send: 'Pošlji povpraševanje', sent: 'Hvala za povpraševanje.' },
   { route: '/en/', lang: 'en', send: 'Send inquiry', sent: 'Thank you for your inquiry.' },
 ];
@@ -63,7 +64,7 @@ test('direct phone and email links are available without JavaScript', async ({ b
 });
 
 for (const width of [320, 390, 768, 1024, 1440]) {
-  test(`Connect fits both languages at ${width}px`, async ({ page }) => {
+  test(`Connect fits all languages at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     for (const { route, lang } of locales) {
       await page.goto(route);

@@ -9,8 +9,8 @@ import BrandMark from '../components/BrandMark.astro';
 import Icon from '../components/Icon.astro';
 import { candidates, common, employers } from '../lib/copy';
 import {
-  company, email, employerLanguages, employerPaths, phone, privacyUrl, tel,
-  workerLanguages, workerPaths, type EmployerLang, type WorkerLang,
+  company, email, employerLanguages, phone, privacyUrl, tel,
+  workerLanguages, type EmployerLang, type WorkerLang,
 } from '../lib/site';
 
 type Props = { title: string; description: string } & (
@@ -21,12 +21,13 @@ const t = common[lang];
 const isEmployer = audience === 'employers';
 const brand = isEmployer ? 'Gastronom Connect' : 'Gastronom Jobs';
 const locales = isEmployer ? employerLanguages : workerLanguages;
-const here = isEmployer ? employerPaths[lang] : workerPaths[lang];
+const currentLocale = locales.find((item) => item.lang === lang)!;
+const here = currentLocale.path;
 const origin = Astro.site;
 const canonical = origin && new URL(here, origin);
 const ogImage = origin && new URL(isEmployer ? connectLogo : jobsPhoto, origin);
 const ogImageAlt = isEmployer ? brand : candidates[lang].imageAlt;
-const ogLocale = { sl: 'sl_SI', en: 'en_GB', 'sr-Latn': 'sr_RS', bs: 'bs_BA' }[lang];
+const ogLocale = { sl: 'sl_SI', hr: 'hr_HR', en: 'en_GB', 'sr-Latn': 'sr_RS', bs: 'bs_BA' }[lang];
 const navigation = isEmployer ? employers[lang] : t;
 const links = [
   { href: '#postopek', text: navigation.processNav },
@@ -90,7 +91,22 @@ const organization = origin && ogImage ? {
         </nav>
 
         <div class="flex items-center justify-end gap-2.5 sm:gap-4">
-          <nav aria-label={t.language} class="flex items-center gap-0.5 sm:gap-1">
+          <details name="header-menu" class="group relative sm:hidden">
+            <summary aria-label={`${t.language}: ${currentLocale.label}`} class="flex h-10 cursor-pointer list-none items-center gap-2 rounded-lg border border-white/25 px-3 text-xs font-extrabold hover:border-lilac group-open:bg-white/10 [&::-webkit-details-marker]:hidden">
+              <Icon name="globe" class="size-4 text-lilac" />
+              {currentLocale.short}
+              <span aria-hidden="true" class="-mt-1 size-1.5 rotate-45 border-r border-b group-open:mt-1 group-open:rotate-225"></span>
+            </summary>
+            <nav aria-label={t.language} class="absolute top-full right-0 mt-2 w-48 rounded-xl border border-white/15 bg-plum p-1.5 shadow-xl">
+              {locales.map(({ lang: locale, label, path }) => (
+                <a href={path} hreflang={locale} lang={locale} aria-current={lang === locale ? 'page' : undefined} class="flex min-h-11 items-center justify-between rounded-lg px-3 text-sm font-bold hover:bg-white/10 aria-[current=page]:bg-white/10 aria-[current=page]:text-lilac">
+                  {label}
+                  {lang === locale && <Icon name="check" class="size-5" />}
+                </a>
+              ))}
+            </nav>
+          </details>
+          <nav aria-label={t.language} class="hidden items-center gap-1 sm:flex">
             <Icon name="globe" class="mr-1 hidden size-4 text-white/55 sm:block" />
             {locales.map(({ lang: locale, label, short, path }, i) => (
               <>
@@ -102,7 +118,7 @@ const organization = origin && ogImage ? {
               </>
             ))}
           </nav>
-          <details class="group lg:hidden" id="mobile-menu">
+          <details name="header-menu" class="group lg:hidden" id="mobile-menu">
             <summary aria-label={t.menu} class="flex size-10 cursor-pointer list-none items-center justify-center rounded-lg border border-white/25 text-white hover:border-lilac [&::-webkit-details-marker]:hidden">
               <Icon name="menu" class="size-5" />
             </summary>
@@ -145,13 +161,16 @@ const organization = origin && ogImage ? {
       </div>
     </footer>
     <script>
-      const menu = document.querySelector<HTMLDetailsElement>('#mobile-menu');
-      menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => { menu.open = false; }));
-      menu?.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && menu.open) {
-          menu.open = false;
-          menu.querySelector('summary')?.focus();
-        }
+      document.querySelectorAll<HTMLDetailsElement>('header details').forEach((menu) => {
+        document.addEventListener('click', (event) => {
+          if (event.target instanceof Element && (!menu.contains(event.target) || event.target.closest('a'))) menu.open = false;
+        });
+        menu.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && menu.open) {
+            menu.open = false;
+            menu.querySelector('summary')?.focus();
+          }
+        });
       });
     </script>
   </body>

@@ -37,12 +37,12 @@ const sites = {
   connect: {
     brand: 'Gastronom Connect',
     origin: 'https://gastronom-connect.com',
-    paths: { '/': 'sl', '/en/': 'en' },
+    paths: { '/': 'sl', '/hr/': 'hr', '/en/': 'en' },
   },
   jobs: {
     brand: 'Gastronom Jobs',
     origin: jobsSetting ? new URL(jobsSetting).origin : undefined,
-    paths: { '/': 'sl', '/bs/': 'bs', '/sr/': 'sr-Latn', '/en/': 'en' },
+    paths: { '/': 'sl', '/bs/': 'bs', '/sr/': 'sr-Latn', '/hr/': 'hr', '/en/': 'en' },
   },
 };
 
@@ -81,7 +81,7 @@ for (const [target, site] of Object.entries(sites)) {
       if (target === 'connect') {
         assert.ok(html.includes('href="#povprasevanje"'));
         assert.doesNotMatch(html, /€\s*900|900\s*€/);
-        assert.ok(html.includes(lang === 'en' ? 'No upfront payment.' : 'Brez vnaprejšnjega plačila.'));
+        assert.ok(html.includes({ en: 'No upfront payment.', hr: 'Bez plaćanja unaprijed.', sl: 'Brez vnaprejšnjega plačila.' }[lang]));
         assert.ok(!html.includes('href="#viber"'));
         const inquiry = html.match(/<section id="povprasevanje"[^>]*>(.*?)<\/main>/s)?.[1];
         assert.ok(inquiry && html.indexOf('id="faq-title"') < html.indexOf('id="povprasevanje"'));
@@ -94,6 +94,7 @@ for (const [target, site] of Object.entries(sites)) {
         assert.match(form[0], /^<form [^>]+method="post"[^>]+hidden/);
         assert.ok(form[0].includes('action="/api/inquiry"'));
       } else {
+        assert.doesNotMatch(html, /seasonal|sezonsk/i);
         assert.ok(html.includes('href="#viber"'));
         assert.ok(!html.includes('id="employer-form"') && !html.includes('href="#povprasevanje"'));
       }
@@ -133,14 +134,13 @@ test('legacy paths redirect from Connect to their intended site', () => {
     assert.equal(status, '301');
     return [from, to];
   }));
-  const destinations = { '/delodajalci/': '/', '/hr/poslodavci/': '/' };
+  const destinations = { '/delodajalci/': '/', '/hr/poslodavci/': '/hr/' };
   if (sites.jobs.origin) {
     Object.assign(destinations, {
       '/iskalci-dela/': sites.jobs.origin + '/',
       '/bs/': sites.jobs.origin + '/bs/',
       '/sr/': sites.jobs.origin + '/sr/',
-      '/hr/': sites.jobs.origin + '/bs/',
-      '/hr/trazitelji-posla/': sites.jobs.origin + '/bs/',
+      '/hr/trazitelji-posla/': sites.jobs.origin + '/hr/',
     });
   }
   for (const [from, to] of Object.entries(destinations)) {

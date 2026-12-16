@@ -2,9 +2,9 @@
 
 Dve statični strani v enem repozitoriju, zgrajeni z Astro in Tailwind CSS 4. Vsaka se gradi in objavi ločeno.
 
-**Gastronom Connect** je za delodajalce in gostuje na `gastronom-connect.com`. Slovenščina je na `/`, angleščina na `/en/`. Gradnja: `npm run build`, izhod: `dist/connect`.
+**Gastronom Connect** je za delodajalce in gostuje na `gastronom-connect.com`. Slovenščina je na `/`, hrvaščina na `/hr/`, angleščina na `/en/`. Gradnja: `npm run build`, izhod: `dist/connect`.
 
-**Gastronom Jobs** je za iskalce dela in ima svojo domeno. Slovenščina je na `/`, bosanščina na `/bs/`, srbščina (latinica) na `/sr/`, angleščina na `/en/`. Vse štiri različice vodijo v isto uradno skupino Viber. Gradnja: `npm run build:jobs`, izhod: `dist/jobs`.
+**Gastronom Jobs** je za iskalce dela in ima svojo domeno. Slovenščina je na `/`, bosanščina na `/bs/`, srbščina (latinica) na `/sr/`, hrvaščina na `/hr/`, angleščina na `/en/`. Vseh pet različic vodi v isto uradno skupino Viber. Gradnja: `npm run build:jobs`, izhod: `dist/jobs`.
 
 Vstopne strani so v `src/connect/pages/` in `src/jobs/pages/`. Kontakt in povezave so v `src/lib/site.ts`, vsebina pa v `src/lib/copy.ts` in `src/lib/form-copy.ts`.
 
@@ -28,7 +28,7 @@ npm run build:jobs
 npm run test:site
 ```
 
-Za preverjanje obrazca, mobilnega menija in postavitve Connecta v obeh jezikih zaženite `npx playwright install chromium` in nato `npm run test:connect`.
+Za preverjanje obrazca, mobilnega menija in postavitve Connecta v vseh treh jezikih zaženite `npx playwright install chromium` in nato `npm run test:connect`.
 
 Obrazec Connect pošlje povpraševanje na `POST /api/inquiry`. Cloudflare Worker v `worker.js` pošlje sporočilo na `vedran@gastronom-connect.com` in nastavi naslov za odgovor na e-pošto delodajalca. Brez JavaScripta sta na voljo e-pošta in telefon.
 
