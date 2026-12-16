@@ -11,5 +11,12 @@
   },
   "send_email": [
     { "name": "EMAIL", "destination_address": "vedran@gastronom-connect.com" }
-  ]
+  ],
+  "env": {
+    "live-mail": {
+      "send_email": [
+        { "name": "EMAIL", "destination_address": "vedran@gastronom-connect.com", "remote": true }
+      ]
+    }
+  }
 }

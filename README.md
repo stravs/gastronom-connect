@@ -40,7 +40,7 @@ Obrazec Connect pošlje povpraševanje na `POST /api/inquiry`. Cloudflare Worker
 
 V [Cloudflare Email Sending](https://developers.cloudflare.com/email-service/get-started/send-emails/) aktivirajte domeno `gastronom-connect.com` in preverite prejemnika `vedran@gastronom-connect.com`. Worker pošilja z naslova `noreply@gastronom-connect.com` prek vezave `EMAIL` v `wrangler.connect.jsonc`. Nastavite omejitev pogostosti zahtevkov za POST na `/api/inquiry`.
 
-Za lokalni preizkus zaženite `npm run build` in nato `npx wrangler dev --config wrangler.connect.jsonc --ip 0.0.0.0`. Lokalna vezava simulira dostavo. `npm run dev` prikaže obrazec brez izvajanja Workerja.
+Za lokalni preizkus zaženite `npm run build` in nato `npx wrangler dev --config wrangler.connect.jsonc --ip 0.0.0.0`. Lokalna vezava simulira dostavo. Za dejansko pošiljanje na `vedran@gastronom-connect.com` po aktivaciji domene in preverjanju prejemnika zaženite `npx wrangler login`, nato `npm run build && npx wrangler dev --config wrangler.connect.jsonc --env live-mail --ip 0.0.0.0`. Odprite naslov strežnika Wrangler, ne Astro. Ta način uporabljajte samo v zaupanja vrednem omrežju, saj vsaka veljavna oddaja pošlje pravo e-pošto. `npm run dev` prikaže obrazec brez izvajanja Workerja.
 
 ## Objave na Cloudflare
 
