@@ -77,39 +77,31 @@ for (const width of [320, 390, 768, 1024, 1440]) {
   });
 }
 
-test('suggest the first supported language, but only remember an explicit choice', async ({ page }) => {
+test('show no language notice and remember only an explicit choice', async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(navigator, 'languages', { value: ['de-AT', 'hr-HR', 'en-US'] });
   });
-  await page.goto('/?source=test');
-  const offer = page.locator('#language-offer');
-  await expect(page.locator('html')).toHaveAttribute('lang', 'sl');
-  await expect(offer.locator('a')).toHaveAttribute('hreflang', 'hr');
-  await offer.locator('a').click();
-  await expect(page).toHaveURL(/\/hr\/\?source=test$/);
-
   await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'sl');
+  await expect(page.locator('#language-offer')).toHaveCount(0);
+  await page.locator('header nav a[hreflang="hr"]:visible').click();
   await expect(page).toHaveURL(/\/hr\/$/);
+
+  await page.goto('/?source=test');
+  await expect(page).toHaveURL(/\/hr\/\?source=test$/);
   await page.goto('/en/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await page.goto('/#kontakt');
   await expect(page).toHaveURL(/\/#kontakt$/);
-  await expect(offer).toBeHidden();
 
   await page.locator('footer nav a[hreflang="sl"]').click();
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'sl');
-  await expect(offer).toBeHidden();
 });
 
-test('keeping Slovenian and changing language from the mobile menu both persist', async ({ page }) => {
+test('changing language from the mobile menu persists', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  const offer = page.locator('#language-offer');
-  await offer.getByRole('button', { name: 'Keep Slovenian' }).click();
-  await expect(offer).toBeHidden();
-  await page.reload();
-  await expect(offer).toBeHidden();
   const menu = page.locator('header details:not(#mobile-menu)');
   await menu.locator('summary').click();
   await menu.locator('a[hreflang="en"]').click();
@@ -123,7 +115,7 @@ test('language links still work when browser storage is blocked', async ({ page 
     Object.defineProperty(window, 'localStorage', { get() { throw new Error('Blocked'); } });
   });
   await page.goto('/');
-  await page.locator('#language-offer a').click();
+  await page.locator('header nav a[hreflang="en"]:visible').click();
   await expect(page).toHaveURL(/\/en\/$/);
   await page.locator('footer nav a[hreflang="sl"]').click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'sl');
