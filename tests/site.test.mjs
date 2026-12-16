@@ -95,6 +95,8 @@ for (const [target, site] of Object.entries(sites)) {
         assert.ok(form[0].includes('action="/api/inquiry"'));
       } else {
         assert.doesNotMatch(html, /seasonal|sezonsk/i);
+        const firstStep = html.match(/<section id="postopek"[^>]*>.*?<h3[^>]*>(.*?)<\/h3>/s)?.[1];
+        assert.match(firstStep ?? '', /Viber group|Viber grupi|grupi na Viberu|skupini Viber/i);
         assert.ok(html.includes('href="#viber"'));
         assert.ok(!html.includes('id="employer-form"') && !html.includes('href="#povprasevanje"'));
       }
