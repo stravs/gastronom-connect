@@ -10,8 +10,8 @@ interface Props {
 const { t, image, employer = false } = Astro.props;
 ---
 <section class="relative isolate overflow-hidden bg-[#fffdfb] text-ink">
-  <div class="wrap py-10 sm:py-14 md:py-18 lg:py-21">
-    <div class="md:w-[53%]">
+  <div class="wrap pointer-events-none py-10 sm:py-14 md:py-18 lg:py-21">
+    <div class="pointer-events-auto md:w-[53%]">
       <p class="kicker mb-5 flex items-center gap-3 text-violet-deep">
         <span aria-hidden="true" class="h-0.5 w-8 bg-violet-primary"></span>{t.label}
       </p>
@@ -33,6 +33,7 @@ const { t, image, employer = false } = Astro.props;
       priority
       class:list={['absolute inset-0 size-full object-cover', employer ? 'object-[50%_32%]' : 'object-[62%_85%]']}
     />
+    <slot name="motion" />
     <div class:list={['absolute inset-0 bg-linear-to-b from-[#fffdfb] to-transparent md:bg-linear-to-r md:via-[#fffdfb]/95', employer ? 'to-28% md:via-14% md:to-44%' : 'to-35% md:via-25% md:to-57%']}></div>
   </div>
 </section>
