@@ -16,7 +16,7 @@ const groupAction = viberUrl ? t.action : t.fallbackAction;
 const groupIcon = viberUrl ? 'message' : 'mail';
 const highlightIcons = ['pin', 'clock', 'shield', 'check'] as const;
 ---
-<Site lang={lang} audience="workers" title={t.title} description={t.description}>
+<Site lang={lang} audience="workers" image={chef}>
   <AudienceHero t={t} image={chef}>
     <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-2">
       <a class="button min-h-14 rounded-full button-solid px-6" href={groupLink}>

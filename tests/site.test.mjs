@@ -59,12 +59,37 @@ for (const [target, site] of Object.entries(sites)) {
       assert.ok(html.includes(`<html lang="${lang}">`));
       assert.ok(html.includes(`property="og:site_name" content="${site.brand}"`));
       assert.equal([...html.matchAll(/<h1(?:\s|>)/g)].length, 1);
-      assert.ok(html.includes('fetchpriority="high"'));
+      const hero = html.match(/<picture>(.*?)<\/picture>/s)?.[1];
+      assert.match(hero, /type="image\/avif"/);
+      assert.match(hero, /\.webp 800w/);
+      assert.match(hero, /<img [^>]+loading="eager"[^>]+fetchpriority="high"/);
+      assert.equal(html.match(/fetchpriority="high"/g)?.length, 1);
+      for (const [img] of html.matchAll(/<img [^>]+>/g)) {
+        assert.match(img, /width="[1-9]\d*"/);
+        assert.match(img, /height="[1-9]\d*"/);
+        assert.match(img, /alt="[^"]+"/);
+      }
       for (const [path, language] of Object.entries(site.paths)) {
         assert.match(html, new RegExp(`href="${path}"[^>]+hreflang="${language}"`));
       }
       if (site.origin) {
-        assert.ok(html.includes(`<link rel="canonical" href="${site.origin + route}">`));
+        const canonical = site.origin + route;
+        assert.ok(html.includes(`<link rel="canonical" href="${canonical}">`));
+        const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+        assert.equal(schema.url, canonical);
+        assert.equal(schema.inLanguage, lang);
+        assert.equal(schema.isPartOf.name, site.brand);
+        assert.equal(schema.isPartOf.publisher['@id'], schema.mainEntity.provider['@id']);
+        assert.equal(new URL(schema.image).origin, site.origin);
+        assert.ok(exists(target, new URL(schema.image).pathname.slice(1)));
+        assert.ok(html.includes(`property="og:image" content="${schema.image}"`));
+        const guidePath = `guides/${lang}.md`;
+        const guide = read(target, guidePath);
+        assert.ok(guide.includes(`[${schema.name}](${canonical})`));
+        assert.ok(guide.includes(html.match(/<summary [^>]*>([^<]+)<span/s)[1].trim()));
+        assert.doesNotMatch(guide, /<form|\/api\/inquiry|invite\.viber\.com/);
+        assert.ok(html.includes(`type="text/markdown" href="${site.origin}/${guidePath}"`));
+        assert.ok(read(target, 'llms.txt').includes(`(${site.origin}/${guidePath})`));
         assert.deepEqual(alternates, [
           ...Object.entries(site.paths).map(([path, language]) => [language, site.origin + path]),
           ['x-default', site.origin + '/'],
@@ -72,6 +97,8 @@ for (const [target, site] of Object.entries(sites)) {
       } else {
         assert.ok(html.includes('name="robots" content="noindex"'));
         assert.ok(!html.includes('rel="canonical"'));
+        assert.doesNotMatch(html, /application\/ld\+json|text\/markdown/);
+        assert.ok(!exists(target, 'llms.txt') && !exists(target, 'guides/'));
         assert.deepEqual(alternates, []);
       }
       const peer = target === 'connect' ? sites.jobs : sites.connect;

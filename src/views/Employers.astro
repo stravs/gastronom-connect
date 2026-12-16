@@ -15,7 +15,7 @@ const c = common[lang];
 const roleIcons = ['chef', 'pot', 'pizza', 'cloche', 'cocktail', 'bed', 'bell'] as const;
 const statIcons = ['clock', 'globe', 'check'] as const;
 ---
-<Site lang={lang} audience="employers" title={t.title} description={t.description}>
+<Site lang={lang} audience="employers" image={diningRoom}>
   <AudienceHero t={t} image={diningRoom} employer>
     <div class="mt-8 flex flex-wrap items-center gap-3">
       <a class="button button-solid min-h-14 rounded-full px-6" href={tel}><Icon name="phone" class="size-5 shrink-0" />{c.call}</a>

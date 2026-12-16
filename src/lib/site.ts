@@ -39,8 +39,9 @@ function httpsUrl(value: unknown): URL | undefined {
 }
 
 const officialViberInvite = 'https://invite.viber.com/?g2=AQAwibnJt%2FhhGFRhKUeagdfAZgiMBZ02vYxTX7ZWAdjIHgcaHViN4LVqk3dq1u7w&lang=en';
-const viber = httpsUrl(import.meta.env.PUBLIC_VIBER_URL || officialViberInvite);
+// The static guide generator also imports this module outside Vite's runtime.
+const viber = httpsUrl(import.meta.env?.PUBLIC_VIBER_URL || officialViberInvite);
 export const viberUrl = viber && ['invite.viber.com', 'vb.me', 'viber.com', 'www.viber.com'].includes(viber.hostname)
   ? viber.href
   : undefined;
-export const privacyUrl = httpsUrl(import.meta.env.PUBLIC_PRIVACY_URL)?.href;
+export const privacyUrl = httpsUrl(import.meta.env?.PUBLIC_PRIVACY_URL)?.href;

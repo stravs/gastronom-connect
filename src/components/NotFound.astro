@@ -1,5 +1,5 @@
 ---
-import '@fontsource-variable/manrope';
+import { Font } from 'astro:assets';
 import '../styles/global.css';
 import { employerLanguages, workerLanguages } from '../lib/site';
 
@@ -15,6 +15,7 @@ const locales = isEmployer ? employerLanguages : workerLanguages;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
+    <Font cssVariable="--font-manrope" />
     <title>Strani ni mogoče najti | {brand}</title>
   </head>
   <body>

@@ -1,8 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Manrope Variable", system-ui, sans-serif;
-  --font-display: "Playfair Display Variable", Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
   --color-paper: #faf8f5;
   --color-ink: #1d1426;
   --color-muted: #5e5367;
@@ -31,10 +30,6 @@
 
 @utility display-title {
   @apply font-extrabold leading-[1.04] tracking-[-0.06em];
-}
-
-@utility display-accent {
-  @apply font-display font-semibold italic tracking-[-0.055em];
 }
 
 @utility button {

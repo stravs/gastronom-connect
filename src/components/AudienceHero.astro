@@ -23,7 +23,16 @@ const { t, image, employer = false } = Astro.props;
     </div>
   </div>
   <div class:list={['relative -z-10 -mt-10 md:absolute md:inset-y-0 md:right-0 md:mt-0 md:aspect-auto', employer ? 'aspect-[3/2] md:w-[54%]' : 'aspect-[1.65] md:w-[65%]']}>
-    <Picture src={image} alt={t.imageAlt} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 768, 1024, 1440, 1800]} sizes={employer ? '(min-width: 768px) 54vw, 100vw' : '(min-width: 768px) 65vw, 100vw'} priority class:list={['absolute inset-0 size-full object-cover', employer ? 'object-[50%_32%]' : 'object-[62%_85%]']} />
+    <Picture
+      src={image}
+      alt={t.imageAlt}
+      formats={['avif']}
+      fallbackFormat="webp"
+      widths={[400, 512, 640, 800, 960, 1080, 1200, 1440, 1600, 1800]}
+      sizes={employer ? '(min-width: 768px) 54vw, 100vw' : '(min-width: 768px) 65vw, 100vw'}
+      priority
+      class:list={['absolute inset-0 size-full object-cover', employer ? 'object-[50%_32%]' : 'object-[62%_85%]']}
+    />
     <div class:list={['absolute inset-0 bg-linear-to-b from-[#fffdfb] to-transparent md:bg-linear-to-r md:via-[#fffdfb]/95', employer ? 'to-28% md:via-14% md:to-44%' : 'to-35% md:via-25% md:to-57%']}></div>
   </div>
 </section>

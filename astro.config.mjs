@@ -1,6 +1,8 @@
 // @ts-check
 import { writeFile } from 'node:fs/promises';
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
+import ranges from '@fontsource-variable/manrope/unicode.json' with { type: 'json' };
+import { writeGuides } from './src/lib/guides.ts';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { connectOrigin, connectPort, jobsPort } from './src/lib/brands.mjs';
@@ -38,6 +40,25 @@ export default defineConfig({
   server: { port: isJobs ? jobsPort : connectPort },
   trailingSlash: 'always',
   devToolbar: { enabled: false },
+  fonts: [{
+    provider: fontProviders.local(),
+    name: 'Manrope',
+    cssVariable: '--font-manrope',
+    options: {
+      variants: [
+        {
+          src: ['./node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2'],
+          weight: '200 800',
+          unicodeRange: [ranges.latin],
+        },
+        {
+          src: ['./node_modules/@fontsource-variable/manrope/files/manrope-latin-ext-wght-normal.woff2'],
+          weight: '200 800',
+          unicodeRange: [ranges['latin-ext']],
+        },
+      ],
+    },
+  }],
   vite: {
     plugins: [tailwindcss()],
   },
@@ -49,6 +70,7 @@ export default defineConfig({
       hooks: {
         async 'astro:build:done'({ dir }) {
           if (site) {
+            await writeGuides(dir, site, isJobs);
             await writeFile(new URL('robots.txt', dir), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap-index.xml\n`);
           }
           if (Object.keys(redirects).length) {

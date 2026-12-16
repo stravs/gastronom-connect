@@ -46,6 +46,12 @@ V obeh projektih nastavite `PUBLIC_JOBS_SITE_URL` na potrjeno osnovno povezavo H
 
 Ko je domena nastavljena, Connect preusmeri stare naslove za iskalce dela na ustrezne strani Jobs. Vsaka domena objavi svoj zemljevid strani `/sitemap-index.xml` in poveže samo svoje jezikovne različice. Vklop Cloudflare Web Analytics uredite ločeno za vsako domeno po potrditvi politike zasebnosti. Repozitorij ne vključuje sledilne skripte ali žetona.
 
+## Iskalniki in pomočniki z umetno inteligenco
+
+Gradnja za potrjeno domeno ustvari `/llms.txt` s povezavami na javne jezikovne različice in vodnike v Markdownu (`/guides/sl.md`, `/guides/en.md` itd.). Vsebina vodnikov izhaja iz istih besedil kot strani. Vodniki ne vsebujejo obrazcev, neposrednega vabila v skupino ali posameznih oglasov. Glavni vir za iskalnike ostane HTML, zato imajo besedilne različice na Cloudflaru glavo `X-Robots-Tag: noindex`.
+
+Astro izdela odzivne slike AVIF in WebP ter fotografije za deljenje v velikosti 1200 × 630. Pisava Manrope se naloži lokalno. Povezave, strukturirane podatke in vodnike preverite po gradnji obeh strani z istimi okoljskimi spremenljivkami kot pri gradnji.
+
 ## Pred objavo
 
 Vabilo v skupino Viber je nastavljeno v `src/lib/site.ts`. Za spremembo uporabite `PUBLIC_VIBER_URL` v okolju za gradnjo Jobs ali posodobite povezavo v kodi.
@@ -54,4 +60,4 @@ Vabilo v skupino Viber je nastavljeno v `src/lib/site.ts`. Za spremembo uporabit
 
 Pred objavo naj Vedran potrdi prevode in izbor fotografij. Logotipa v navigaciji (`src/assets/connect-logo.svg` in `src/assets/jobs-logo.svg`) ter ikona Jobs (`src/assets/jobs-icon.png`) so izpeljani iz izvirne datoteke `gastronom-logo.jpeg`. Fotografije v `src/assets/` so ilustrativne; ne predstavljajo Vedrana, kandidatov ali partnerjev. Vir: [restavracija z gosti in natakarico, Negley Stockman](https://unsplash.com/photos/a-group-of-people-sitting-at-tables-in-a-restaurant-3e_i3-KLhe4), [kuhar pri serviranju](https://images.unsplash.com/photo-1577106263724-2c8e03bfe9cf) ([licenca Unsplash](https://unsplash.com/license)).
 
-Dokumentacija: [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/), [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/get-started/).
+Dokumentacija: [slike v Astrou](https://docs.astro.build/en/guides/images/), [pisave](https://docs.astro.build/en/guides/fonts/), [predlog llms.txt](https://llmstxt.org/), [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/), [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/get-started/).

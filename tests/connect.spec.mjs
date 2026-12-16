@@ -18,7 +18,7 @@ for (const locale of locales) {
       return submissions.length === 1 ? route.fulfill({ status: 502 }) : route.fulfill({ json: { sent: true } });
     });
     await page.goto(locale.route);
-    await page.locator('main a[href="#povprasevanje"]').click();
+    await page.locator('main section:has(h1) a[href="#povprasevanje"]').click();
     await expect(page).toHaveURL(new RegExp(`${locale.route}#povprasevanje$`));
     const form = page.getByRole('form');
     const contact = form.locator('[name=contact]');

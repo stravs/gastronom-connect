@@ -1,10 +1,10 @@
 ---
-import '@fontsource-variable/manrope';
-import '@fontsource-variable/playfair-display/wght-italic.css';
+import { Font, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import '../styles/global.css';
 import connectLogo from '../../gastronom-logo.jpeg?url';
 import jobsIcon from '../assets/jobs-icon.png?url';
-import jobsPhoto from '../assets/chef.jpg?url';
+import { connectOrigin } from '../lib/brands.mjs';
 import BrandMark from '../components/BrandMark.astro';
 import Icon from '../components/Icon.astro';
 import { candidates, common, employers } from '../lib/copy';
@@ -13,10 +13,10 @@ import {
   workerLanguages, type EmployerLang, type WorkerLang,
 } from '../lib/site';
 
-type Props = { title: string; description: string } & (
+type Props = { image: ImageMetadata } & (
   { audience: 'employers'; lang: EmployerLang } | { audience: 'workers'; lang: WorkerLang }
 );
-const { lang, audience, title, description } = Astro.props;
+const { lang, audience, image } = Astro.props;
 const t = common[lang];
 const isEmployer = audience === 'employers';
 const brand = isEmployer ? 'Gastronom Connect' : 'Gastronom Jobs';
@@ -25,38 +25,67 @@ const currentLocale = locales.find((item) => item.lang === lang)!;
 const here = currentLocale.path;
 const origin = Astro.site;
 const canonical = origin && new URL(here, origin);
-const ogImage = origin && new URL(isEmployer ? connectLogo : jobsPhoto, origin);
-const ogImageAlt = isEmployer ? brand : candidates[lang].imageAlt;
-const ogLocale = { sl: 'sl_SI', hr: 'hr_HR', en: 'en_GB', 'sr-Latn': 'sr_RS', bs: 'bs_BA' }[lang];
+const { title, summary: description, imageAlt } = isEmployer ? employers[lang] : candidates[lang];
+const social = origin && await getImage({
+  src: image, width: 1200, height: 630, fit: 'cover', position: isEmployer ? 'center' : 'bottom', format: 'jpeg',
+});
+const ogImage = social && new URL(social.src, origin);
+const ogLocales = { sl: 'sl_SI', hr: 'hr_HR', en: 'en_GB', 'sr-Latn': 'sr_RS', bs: 'bs_BA' };
 const navigation = isEmployer ? employers[lang] : t;
 const links = [
   { href: '#postopek', text: navigation.processNav },
   { href: isEmployer ? '#povprasevanje' : '#viber', text: navigation.actionNav },
   { href: '#kontakt', text: t.contact },
 ];
-const organization = origin && ogImage ? {
-  '@context': 'https://schema.org',
+const publisher = {
   '@type': 'Organization',
+  '@id': `${connectOrigin}/#organization`,
   name: 'Gastronom Connect',
   legalName: company,
-  url: origin.href,
-  logo: ogImage.href,
+  url: connectOrigin,
+  logo: new URL(connectLogo, connectOrigin),
   email,
   telephone: tel.slice(4),
   areaServed: 'SI',
-} : undefined;
+};
+const structuredData = canonical && {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  url: canonical,
+  name: title,
+  description,
+  inLanguage: lang,
+  image: ogImage,
+  isPartOf: {
+    '@type': 'WebSite',
+    '@id': `${origin}#website`,
+    url: origin,
+    name: brand,
+    publisher,
+  },
+  mainEntity: {
+    '@type': 'Service',
+    name: brand,
+    serviceType: t.description,
+    areaServed: 'SI',
+    provider: { '@id': publisher['@id'] },
+  },
+};
 ---
 <!doctype html>
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Font cssVariable="--font-manrope" preload />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#190f26" />
     {origin && canonical ? (
       <>
+        <meta name="robots" content="max-image-preview:large" />
         <link rel="canonical" href={canonical} />
+        <link rel="alternate" type="text/markdown" href={new URL(`/guides/${lang}.md`, origin)} />
         {locales.map(({ lang: alternate, path }) => (
           <link rel="alternate" hreflang={alternate} href={new URL(path, origin)} />
         ))}
@@ -69,14 +98,21 @@ const organization = origin && ogImage ? {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical} />}
-    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale" content={ogLocales[lang]} />
+    {locales.filter(locale => locale.lang !== lang).map(locale => (
+      <meta property="og:locale:alternate" content={ogLocales[locale.lang]} />
+    ))}
     {ogImage && (
       <>
         <meta property="og:image" content={ogImage} />
-        <meta property="og:image:alt" content={ogImageAlt} />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={imageAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
       </>
     )}
-    {isEmployer && organization && <script type="application/ld+json" set:html={JSON.stringify(organization)} />}
+    {structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData).replaceAll('<', '\\u003c')} />}
   </head>
   <body>
     <a class="sr-only z-50 focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2" href="#vsebina">{t.skip}</a>
