@@ -11,6 +11,15 @@
   --color-lavender: #ece2fb;
   --color-lilac: #d3afff;
   --color-line: #e6deea;
+
+  --animate-pill-in: pill-in 500ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+
+  @keyframes pill-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
 }
 
 @layer base {

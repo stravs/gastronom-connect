@@ -185,9 +185,7 @@ const structuredData = canonical && {
             <BrandMark href={here} audience={audience} footer />
             <p class="mt-1 max-w-xs text-sm leading-6 text-white/70">{t.description}</p>
             <a href={otherSite.href} hreflang={otherSite.lang} class="group mt-5 inline-flex items-center gap-3 rounded-lg focus-visible:outline-white">
-              <span class="grid size-10 shrink-0 place-items-center rounded-full bg-white/10 text-lilac group-hover:bg-white/15">
-                <Icon name={isEmployer ? 'briefcase' : 'users'} class="size-5" />
-              </span>
+              <img src={jobsIcon} alt="" width="40" height="40" class="size-10 shrink-0" />
               <span>
                 <span class="block text-xs font-medium text-white/75">{otherSite.label}</span>
                 <span class="text-sm font-extrabold text-lilac underline-offset-4 group-hover:underline">{otherSite.name}</span>

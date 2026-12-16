@@ -1,0 +1,31 @@
+---
+import type { ComponentProps } from 'astro/types';
+import Icon from './Icon.astro';
+
+interface Props { icon: ComponentProps<typeof Icon>['name'] }
+const { icon } = Astro.props;
+---
+<li data-hero-pill class="flex items-center gap-2 rounded-full border border-line/80 bg-white/95 p-1.5 pr-3 text-[clamp(0.75rem,3.3vw,0.8125rem)] leading-tight font-extrabold text-balance shadow-lg shadow-plum/8 backdrop-blur-md md:motion-safe:animate-pill-in max-md:motion-safe:data-[waiting]:opacity-0 max-md:motion-safe:data-[visible]:animate-pill-in nth-2:[animation-delay:90ms] nth-3:[animation-delay:180ms] nth-4:[animation-delay:270ms] lg:gap-2.5 lg:p-2 lg:pr-5 lg:text-sm xl:gap-3 xl:pr-6 xl:text-[0.9375rem]">
+  <span class="grid size-7.5 shrink-0 place-items-center rounded-full bg-lavender/85 text-violet-primary lg:size-9">
+    <Icon name={icon} class="size-4.5 lg:size-5" />
+  </span>
+  <slot />
+</li>
+
+<script>
+  if ('IntersectionObserver' in window && matchMedia('(width < 48rem) and (prefers-reduced-motion: no-preference)').matches) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        target.removeAttribute('data-waiting');
+        target.setAttribute('data-visible', '');
+        observer.unobserve(target);
+      }
+    });
+
+    document.querySelectorAll('[data-hero-pill]').forEach((pill) => {
+      pill.setAttribute('data-waiting', '');
+      observer.observe(pill);
+    });
+  }
+</script>
